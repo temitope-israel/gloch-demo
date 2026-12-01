@@ -21,7 +21,7 @@ export const heroSlides: HeroSlide[] = [
     poster: '/images/hero-1-poster.jpg',
     colPosition: 1,
     tabTitle: 'Atari Residences',
-    cta: { label: 'DISCOVER MORE', href: '/' },
+    cta: { label: 'DISCOVER MORE', href: '/portfolio/atari-residences' },
   },
   {
     id: 'slide-2',
@@ -31,7 +31,7 @@ export const heroSlides: HeroSlide[] = [
     poster: '/images/hero-2-poster.jpg',
     colPosition: 2,
     tabTitle: 'The Galilee',
-    cta: { label: 'EXPLORE RESIDENCES', href: '/' },
+    cta: { label: 'EXPLORE RESIDENCES', href: '/portfolio/the-galilee' },
   },
   {
     id: 'slide-3',
@@ -41,7 +41,7 @@ export const heroSlides: HeroSlide[] = [
     poster: '/images/hero-3-poster.jpg',
     colPosition: 3,
     tabTitle: 'Gloch Tower',
-    cta: { label: 'VIEW MASTERPLAN', href: '/' },
+    cta: { label: 'VIEW MASTERPLAN', href: '/portfolio/gloch-tower' },
   },
 ];
 
