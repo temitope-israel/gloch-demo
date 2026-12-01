@@ -16,15 +16,15 @@ export const ourTeamPage = {
     { name: 'Mary Nnaji', role: 'Chief Operating Officer', image: '/team/mary-nnaji.png' },
     { name: 'Chuka Okafor', role: 'Procurement Manager', image: '/team/chuka-okafor.png' },
     { name: 'Nnenna Nwoko', role: 'Sales & Marketing Manager', image: '/team/nnenna-nwoko.png' },
-    { name: 'Slyvester Idoko', role: 'HSE Supervisor', image: '/team/slyvester-idoko.jpeg' },
+    { name: 'Sylvester Idoko', role: 'Head, Health and Safety Department', image: '/team/slyvester-idoko.jpeg' },
 
-    { name: 'Jude Momoh', role: 'Accounting Manager', image: '/team/jude-momoh.PNG' },
+    { name: 'Jude Momoh', role: 'Head, Accounts Department', image: '/team/jude-momoh.PNG' },
     {name: 'Mustapha Hashem', role: 'Project Coordinator', image: '/team/mustapha-hashem.png'},
     // { name: 'Bilal Awkal', role: 'Construction Manager', image: '/team/bilal-awkal.png' },
-    { name: 'Chidozie Ndubuaku', role: 'Store Keeper Supervisor', image: '/team/chidozie-ndubuaku.jpeg' },
+    { name: 'Chidozie Ndubuaku', role: 'Supervisor, Storekeeping', image: '/team/chidozie-ndubuaku.jpeg' },
     { name: 'Arthur Usman', role: 'Chief Surveyor', image: '/team/arthur-usman.jpeg' },
-        // { name: 'Ifeanyi Nmegwa', role: 'HR & Admin Manager', image: '/team/ifeanyi-nmegwa.png' },
 
     { name: 'El Ammar Haidar Ali', role: 'Foreman', image: '/team/el-ammar-haidar-ali.png' },
+    { name: 'Ifeanyi Nmegwa', role: 'HR & Admin Manager', image: '/team/ifeanyi-nmegwa.png' },
   ] as TeamMember[],
 }

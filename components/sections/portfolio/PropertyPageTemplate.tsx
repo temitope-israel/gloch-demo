@@ -99,6 +99,10 @@ export function PropertyPageTemplate({
   // Gallery extractions
   const exteriorImages = property?.gallery?.exterior || [];
   const interiorImages = property?.gallery?.interior || [];
+  const [showAllSiteUpdates, setShowAllSiteUpdates] = useState(false);
+
+  const siteUpdateImages = property?.gallery?.siteUpdate || [];
+  const visibleSiteUpdates = showAllSiteUpdates ? siteUpdateImages : siteUpdateImages.slice(0, 8);
 
   // Pagination calculation (3 items visible per view)
   const itemsPerPage = 3;
@@ -207,7 +211,7 @@ export function PropertyPageTemplate({
               transition={{ duration: 0.7, delay: 0, ease: [0.16, 1, 0.3, 1] }}
               className="mb-4 flex flex-wrap items-center gap-3"
             >
-              <span className="inline-flex items-center gap-1.5 rounded-b-button border border-[#C9A227]/40 bg-gold px-3.5 py-1 font-mono text-xs font-semibold tracking-widest text-white uppercase shadow-sm backdrop-blur-md">
+              <span className="rounded-b-button bg-gold inline-flex items-center gap-1.5 border border-[#C9A227]/40 px-3.5 py-1 font-mono text-xs font-semibold tracking-widest text-white uppercase shadow-sm backdrop-blur-md">
                 <Building2 className="h-3.5 w-3.5 text-white" />
                 {property?.stats.totalFloors}
               </span>
@@ -471,7 +475,7 @@ export function PropertyPageTemplate({
                   {/* Left Scroll Button */}
                   <button
                     onClick={() => scrollContainer(exteriorScrollRef, 'left')}
-                    className="hover:bg-gold hover:border-gold absolute top-1/2 left-4 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white opacity-90 backdrop-blur-md transition-all duration-300 hover:text-black sm:opacity-0 sm:group-hover/gallery:opacity-100"
+                    className="hover:bg-gold hover:border-gold absolute top-1/2 left-4 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white opacity-100 backdrop-blur-md transition-all duration-300 hover:text-black sm:opacity-100 sm:group-hover/gallery:opacity-100"
                     aria-label="Scroll left exterior images"
                   >
                     <ChevronLeft className="h-6 w-6" />
@@ -480,7 +484,7 @@ export function PropertyPageTemplate({
                   {/* Right Scroll Button */}
                   <button
                     onClick={() => scrollContainer(exteriorScrollRef, 'right')}
-                    className="hover:bg-gold hover:border-gold absolute top-1/2 right-4 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white opacity-90 backdrop-blur-md transition-all duration-300 hover:text-black sm:opacity-0 sm:group-hover/gallery:opacity-100"
+                    className="hover:bg-gold hover:border-gold absolute top-1/2 right-4 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white opacity-100 backdrop-blur-md transition-all duration-300 hover:text-black sm:opacity-100 sm:group-hover/gallery:opacity-100"
                     aria-label="Scroll right exterior images"
                   >
                     <ChevronRight className="h-6 w-6" />
@@ -530,7 +534,7 @@ export function PropertyPageTemplate({
                   {/* Left Scroll Button */}
                   <button
                     onClick={() => scrollContainer(interiorScrollRef, 'left')}
-                    className="hover:bg-gold hover:border-gold absolute top-1/2 left-4 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white opacity-90 backdrop-blur-md transition-all duration-300 hover:text-black sm:opacity-0 sm:group-hover/gallery:opacity-100"
+                    className="hover:bg-gold hover:border-gold absolute top-1/2 left-4 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white opacity-100 backdrop-blur-md transition-all duration-300 hover:text-black sm:opacity-100 sm:group-hover/gallery:opacity-100"
                     aria-label="Scroll left interior images"
                   >
                     <ChevronLeft className="h-6 w-6" />
@@ -539,7 +543,7 @@ export function PropertyPageTemplate({
                   {/* Right Scroll Button */}
                   <button
                     onClick={() => scrollContainer(interiorScrollRef, 'right')}
-                    className="hover:bg-gold hover:border-gold absolute top-1/2 right-4 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white opacity-90 backdrop-blur-md transition-all duration-300 hover:text-black sm:opacity-0 sm:group-hover/gallery:opacity-100"
+                    className="hover:bg-gold hover:border-gold absolute top-1/2 right-4 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white opacity-100 backdrop-blur-md transition-all duration-300 hover:text-black sm:opacity-100 sm:group-hover/gallery:opacity-100"
                     aria-label="Scroll right interior images"
                   >
                     <ChevronRight className="h-6 w-6" />
@@ -571,6 +575,64 @@ export function PropertyPageTemplate({
                     ))}
                   </div>
                 </div>
+              </div>
+            )}
+
+            {/* ---------------- SITE UPDATE GALLERY ---------------- */}
+            {siteUpdateImages.length > 0 && (
+              <div className="w-full space-y-6">
+                <div className="flex flex-wrap items-end justify-between gap-4">
+                  <div>
+                    <span className="text-gold font-mono text-xs tracking-widest uppercase">
+                      CONSTRUCTION PROGRESS
+                    </span>
+                    <h3 className="text-ink font-serif text-3xl font-medium">Site Updates</h3>
+                  </div>
+                  <span className="text-warm-gray-500 font-mono text-xs tracking-wider uppercase">
+                    {siteUpdateImages.length} Photos
+                  </span>
+                </div>
+
+                {/* Compact 2/3/4-Column Grid */}
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+                  {visibleSiteUpdates.map((src, idx) => (
+                    <motion.div
+                      key={src}
+                      initial={{ opacity: 0, y: 16 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.15 }}
+                      transition={{ duration: 0.5, delay: (idx % 4) * 0.05 }}
+                      onClick={() => setSelectedImage(src)}
+                      className="group bg-warm-gray-100 relative aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-xl shadow-xs"
+                    >
+                      <Image
+                        src={src}
+                        alt={`${property.name} Site Update ${idx + 1}`}
+                        fill
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                      />
+                      <div className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/30" />
+                      <div className="absolute right-3 bottom-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100">
+                        <Maximize2 className="h-4 w-4" />
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+
+                {/* Expand / Collapse Button */}
+                {siteUpdateImages.length > 8 && (
+                  <div className="flex justify-center pt-4">
+                    <button
+                      onClick={() => setShowAllSiteUpdates((prev) => !prev)}
+                      className="border-warm-gray-300 hover:border-gold hover:bg-gold/10 text-ink inline-flex items-center gap-2 rounded-xl border bg-white px-7 py-3 font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-300"
+                    >
+                      {showAllSiteUpdates
+                        ? 'Show Fewer Photos'
+                        : `View All ${siteUpdateImages.length} Site Updates`}
+                    </button>
+                  </div>
+                )}
               </div>
             )}
           </div>
