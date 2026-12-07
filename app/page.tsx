@@ -30,9 +30,9 @@ export default function Home() {
       {/* <Stats /> */}
       <WhyChooseUs />
       <MissionVision
-        mission="We develop premium yet affordable homes through innovative construction, disciplined cost management, and ethical business practices — ensuring our clients enjoy superior living, long-term value, and peace of mind."
+        mission="We develop premium yet affordable homes through innovative construction methods, disciplined cost management, and ethical business practices. Our goal is to give our clients comfortable homes, lasting value, and peace of mind."
 
-        vision="To become Nigeria's most trusted and forward-thinking real estate developer — transforming urban living through sustainable design, exceptional quality, and thoughtfully priced homes that build lasting generational wealth for families."
+        vision="To become Nigeria's most trusted real estate developer by transforming urban living with innovative, sustainable, high-quality homes that are fairly priced and help families build generational wealth."
         variant="light" // or "dark"
       />{' '}
       {/* <LifestyleGallery /> */}
