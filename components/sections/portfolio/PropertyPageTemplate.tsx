@@ -77,6 +77,8 @@ export function PropertyPageTemplate({
 }) {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [amenitiesActiveIndex, setAmenitiesActiveIndex] = useState(0);
+  const [exteriorActiveIndex, setExteriorActiveIndex] = useState(0);
+  const [interiorActiveIndex, setInteriorActiveIndex] = useState(0);
 
   const amenitiesScrollRef = useRef<HTMLDivElement>(null);
   const exteriorScrollRef = useRef<HTMLDivElement>(null);
@@ -151,6 +153,35 @@ export function PropertyPageTemplate({
     setAmenitiesActiveIndex(pageIndex);
   };
 
+  const handleGalleryScroll = (
+    ref: React.RefObject<HTMLDivElement | null>,
+    totalSlides: number,
+    setIndex: React.Dispatch<React.SetStateAction<number>>
+  ) => {
+    if (!ref.current || totalSlides <= 1) return;
+    const el = ref.current;
+    const slideWidth = el.clientWidth || 1;
+    const nextIndex = Math.min(
+      Math.max(Math.round(el.scrollLeft / slideWidth), 0),
+      totalSlides - 1
+    );
+    setIndex(nextIndex);
+  };
+
+  const scrollToGallerySlide = (
+    ref: React.RefObject<HTMLDivElement | null>,
+    index: number,
+    setIndex: React.Dispatch<React.SetStateAction<number>>
+  ) => {
+    if (!ref.current) return;
+    const el = ref.current;
+    el.scrollTo({
+      left: index * el.clientWidth,
+      behavior: 'smooth',
+    });
+    setIndex(index);
+  };
+
   const scrollContainer = (
     ref: React.RefObject<HTMLDivElement | null>,
     direction: 'left' | 'right'
@@ -174,7 +205,7 @@ export function PropertyPageTemplate({
             initial={{ scale: 1.15 }}
             animate={{ scale: 1 }}
             transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
-            className="relative h-full w-full"
+            className="relative h-full w-full max-w-full"
           >
             {property?.heroImage && (
               <Image
@@ -182,11 +213,12 @@ export function PropertyPageTemplate({
                 alt={property?.name || 'Property'}
                 fill
                 priority
-                className="object-cover object-center"
+                className="object-cove object-center"
                 sizes="100vw"
               />
             )}
           </motion.div>
+
           <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/20 to-black/25" />
         </div>
 
@@ -289,7 +321,7 @@ export function PropertyPageTemplate({
       <Section className="relative z-20 bg-white pt-16 pb-16 lg:pt-24 lg:pb-20">
         <Container>
           {/* TOP BLOCK: DESCRIPTION IMAGE & OVERVIEW SIDE-BY-SIDE */}
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-4">
             {/* RIGHT COLUMN: PROPERTY OVERVIEW (7 COLUMNS) */}
             <motion.div
               initial="hidden"
@@ -337,7 +369,7 @@ export function PropertyPageTemplate({
               whileInView="visible"
               viewport={{ once: true, amount: 0.2 }}
               variants={fadeInUpVariants}
-              className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl shadow-lg lg:col-span-5"
+              className="relative h-full w-full overflow-hidden rounded-2xl shadow-lg lg:col-span-5"
             >
               <Image
                 src={
@@ -348,7 +380,7 @@ export function PropertyPageTemplate({
                 }
                 alt={property?.name || 'Property Description'}
                 fill
-                className="object-cover transition-transform duration-700 hover:scale-105"
+                className="transition-transform duration-700 hover:scale-105"
                 sizes="(max-width: 1024px) 100vw, 40vw"
               />
             </motion.div>
@@ -455,19 +487,26 @@ export function PropertyPageTemplate({
       {/* ========================================================= */}
       {/* 3. VISUAL EXHIBIT (EXTERIOR & INTERIOR GALLERIES)          */}
       {/* ========================================================= */}
-      <Section className="border-warm-gray-200/80 border-t bg-white/40 py-16 lg:py-24">
+      <Section className="border-warm-gray-200/80 border-t bg-white/40 py-12 sm:py-16 lg:py-24">
         <Container>
-          <div className="space-y-16">
+          <div className="space-y-12 sm:space-y-16">
             {/* ---------------- EXTERIOR GALLERY ---------------- */}
             {exteriorImages.length > 0 && (
-              <div className="w-full space-y-6">
-                <div>
-                  <span className="text-gold font-mono text-xs tracking-widest uppercase">
-                    VISUAL EXHIBIT
-                  </span>
-                  <h3 className="text-ink font-serif text-3xl font-medium">
-                    Exterior Architecture
-                  </h3>
+              <div className="w-full space-y-4 sm:space-y-6">
+                <div className="flex items-end justify-between gap-4">
+                  <div>
+                    <span className="text-gold font-mono text-xs tracking-widest uppercase">
+                      VISUAL EXHIBIT
+                    </span>
+                    <h3 className="text-ink font-serif text-2xl font-medium sm:text-3xl">
+                      Exterior Architecture
+                    </h3>
+                  </div>
+                  {exteriorImages.length > 1 && (
+                    <span className="text-warm-gray-500 font-mono text-xs tracking-wider sm:hidden">
+                      {exteriorActiveIndex + 1} / {exteriorImages.length}
+                    </span>
+                  )}
                 </div>
 
                 {/* Gallery Wrapper with Side Arrows */}
@@ -475,58 +514,94 @@ export function PropertyPageTemplate({
                   {/* Left Scroll Button */}
                   <button
                     onClick={() => scrollContainer(exteriorScrollRef, 'left')}
-                    className="hover:bg-gold hover:border-gold absolute top-1/2 left-4 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white opacity-100 backdrop-blur-md transition-all duration-300 hover:text-black sm:opacity-100 sm:group-hover/gallery:opacity-100"
+                    className="hover:bg-gold hover:border-gold absolute top-1/2 left-2 z-30 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white opacity-100 backdrop-blur-md transition-all duration-300 hover:text-black sm:left-4 sm:h-11 sm:w-11 sm:opacity-100 sm:group-hover/gallery:opacity-100"
                     aria-label="Scroll left exterior images"
                   >
-                    <ChevronLeft className="h-6 w-6" />
+                    <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6" />
                   </button>
 
                   {/* Right Scroll Button */}
                   <button
                     onClick={() => scrollContainer(exteriorScrollRef, 'right')}
-                    className="hover:bg-gold hover:border-gold absolute top-1/2 right-4 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white opacity-100 backdrop-blur-md transition-all duration-300 hover:text-black sm:opacity-100 sm:group-hover/gallery:opacity-100"
+                    className="hover:bg-gold hover:border-gold absolute top-1/2 right-2 z-30 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white opacity-100 backdrop-blur-md transition-all duration-300 hover:text-black sm:right-4 sm:h-11 sm:w-11 sm:opacity-100 sm:group-hover/gallery:opacity-100"
                     aria-label="Scroll right exterior images"
                   >
-                    <ChevronRight className="h-6 w-6" />
+                    <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6" />
                   </button>
 
-                  {/* Scrollable Container (~70vh max height) */}
+                  {/* Scrollable Container (~70vh max height on desktop, compact on mobile) */}
                   <div
                     ref={exteriorScrollRef}
-                    className="flex w-full snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto scroll-smooth [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+                    onScroll={() =>
+                      handleGalleryScroll(
+                        exteriorScrollRef,
+                        exteriorImages.length,
+                        setExteriorActiveIndex
+                      )
+                    }
+                    className="flex w-full snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto scroll-smooth rounded-xl [-ms-overflow-style:none] sm:rounded-none [&::-webkit-scrollbar]:hidden"
                   >
                     {exteriorImages.map((src, idx) => (
                       <div
                         key={idx}
                         onClick={() => setSelectedImage(src)}
-                        className="group relative h-[70vh] max-h-[650px] min-h-[580px] w-full min-w-full shrink-0 cursor-pointer snap-center overflow-hidden shadow-sm"
+                        className="group relative h-[300px] w-full min-w-full shrink-0 cursor-pointer snap-center overflow-hidden shadow-sm sm:h-[70vh] sm:max-h-[650px] sm:min-h-[580px]"
                       >
                         <Image
                           src={src}
                           alt={`${property.name} Exterior ${idx + 1}`}
                           fill
-                          className="object-cover transition-transform duration-700 group-hover:scale-105"
+                          className="object-cover transition-transform duration-700 group-hover:scale-105 sm:object-fill"
                           sizes="100vw"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                        <div className="absolute right-6 bottom-6 flex h-11 w-11 items-center justify-center rounded-full bg-black/50 text-white opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100">
-                          <Maximize2 className="h-5 w-5" />
+                        <div className="absolute right-4 bottom-4 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100 sm:right-6 sm:bottom-6 sm:h-11 sm:w-11">
+                          <Maximize2 className="h-4 w-4 sm:h-5 sm:w-5" />
                         </div>
                       </div>
                     ))}
                   </div>
                 </div>
+
+                {/* Mobile Pagination Dots */}
+                {exteriorImages.length > 1 && (
+                  <div className="flex items-center justify-center gap-2 pt-1 sm:hidden">
+                    {exteriorImages.map((_, idx) => (
+                      <button
+                        key={idx}
+                        onClick={() =>
+                          scrollToGallerySlide(exteriorScrollRef, idx, setExteriorActiveIndex)
+                        }
+                        aria-label={`Go to exterior image ${idx + 1}`}
+                        className={`h-1.5 rounded-full transition-all duration-300 ${
+                          exteriorActiveIndex === idx
+                            ? 'bg-gold w-5'
+                            : 'bg-warm-gray-300 hover:bg-warm-gray-400 w-1.5'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 
             {/* ---------------- INTERIOR GALLERY ---------------- */}
             {interiorImages.length > 0 && (
-              <div className="w-full space-y-6">
-                <div>
-                  <span className="text-gold font-mono text-xs tracking-widest uppercase">
-                    INTERIOR SPACES
-                  </span>
-                  <h3 className="text-ink font-serif text-3xl font-medium">Living & Finishes</h3>
+              <div className="w-full space-y-4 sm:space-y-6">
+                <div className="flex items-end justify-between gap-4">
+                  <div>
+                    <span className="text-gold font-mono text-xs tracking-widest uppercase">
+                      INTERIOR SPACES
+                    </span>
+                    <h3 className="text-ink font-serif text-2xl font-medium sm:text-3xl">
+                      Living & Finishes
+                    </h3>
+                  </div>
+                  {interiorImages.length > 1 && (
+                    <span className="text-warm-gray-500 font-mono text-xs tracking-wider sm:hidden">
+                      {interiorActiveIndex + 1} / {interiorImages.length}
+                    </span>
+                  )}
                 </div>
 
                 {/* Gallery Wrapper with Side Arrows */}
@@ -534,49 +609,77 @@ export function PropertyPageTemplate({
                   {/* Left Scroll Button */}
                   <button
                     onClick={() => scrollContainer(interiorScrollRef, 'left')}
-                    className="hover:bg-gold hover:border-gold absolute top-1/2 left-4 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white opacity-100 backdrop-blur-md transition-all duration-300 hover:text-black sm:opacity-100 sm:group-hover/gallery:opacity-100"
+                    className="hover:bg-gold hover:border-gold absolute top-1/2 left-2 z-30 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white opacity-100 backdrop-blur-md transition-all duration-300 hover:text-black sm:left-4 sm:h-11 sm:w-11 sm:opacity-100 sm:group-hover/gallery:opacity-100"
                     aria-label="Scroll left interior images"
                   >
-                    <ChevronLeft className="h-6 w-6" />
+                    <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6" />
                   </button>
 
                   {/* Right Scroll Button */}
                   <button
                     onClick={() => scrollContainer(interiorScrollRef, 'right')}
-                    className="hover:bg-gold hover:border-gold absolute top-1/2 right-4 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white opacity-100 backdrop-blur-md transition-all duration-300 hover:text-black sm:opacity-100 sm:group-hover/gallery:opacity-100"
+                    className="hover:bg-gold hover:border-gold absolute top-1/2 right-2 z-30 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white opacity-100 backdrop-blur-md transition-all duration-300 hover:text-black sm:right-4 sm:h-11 sm:w-11 sm:opacity-100 sm:group-hover/gallery:opacity-100"
                     aria-label="Scroll right interior images"
                   >
-                    <ChevronRight className="h-6 w-6" />
+                    <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6" />
                   </button>
 
-                  {/* Scrollable Container (~70vh max height) */}
+                  {/* Scrollable Container (~80vh on desktop, compact on mobile) */}
                   <div
                     ref={interiorScrollRef}
-                    className="flex w-full snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto scroll-smooth [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+                    onScroll={() =>
+                      handleGalleryScroll(
+                        interiorScrollRef,
+                        interiorImages.length,
+                        setInteriorActiveIndex
+                      )
+                    }
+                    className="flex w-full snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto scroll-smooth rounded-xl [-ms-overflow-style:none] sm:rounded-none [&::-webkit-scrollbar]:hidden"
                   >
                     {interiorImages.map((src, idx) => (
                       <div
                         key={idx}
                         onClick={() => setSelectedImage(src)}
-                        className="group relative h-[80vh] max-h-[650px] min-h-[580px] w-full min-w-full shrink-0 cursor-pointer snap-center overflow-hidden shadow-sm"
+                        className="group relative h-[300px] w-full min-w-full shrink-0 cursor-pointer snap-center overflow-hidden shadow-sm sm:h-[80vh] sm:max-h-[650px] sm:min-h-[580px]"
                       >
                         <Image
                           src={src}
                           alt={`${property.name} Interior ${idx + 1}`}
                           fill
-                          className="object-cover transition-transform duration-700 group-hover:scale-105"
+                          className="object-cover transition-transform duration-700 group-hover:scale-105 sm:object-fill"
                           sizes="100vw"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                        <div className="absolute right-6 bottom-6 flex h-11 w-11 items-center justify-center rounded-full bg-black/50 text-white opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100">
-                          <Maximize2 className="h-5 w-5" />
+                        <div className="absolute right-4 bottom-4 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100 sm:right-6 sm:bottom-6 sm:h-11 sm:w-11">
+                          <Maximize2 className="h-4 w-4 sm:h-5 sm:w-5" />
                         </div>
                       </div>
                     ))}
                   </div>
                 </div>
+
+                {/* Mobile Pagination Dots */}
+                {interiorImages.length > 1 && (
+                  <div className="flex items-center justify-center gap-2 pt-1 sm:hidden">
+                    {interiorImages.map((_, idx) => (
+                      <button
+                        key={idx}
+                        onClick={() =>
+                          scrollToGallerySlide(interiorScrollRef, idx, setInteriorActiveIndex)
+                        }
+                        aria-label={`Go to interior image ${idx + 1}`}
+                        className={`h-1.5 rounded-full transition-all duration-300 ${
+                          interiorActiveIndex === idx
+                            ? 'bg-gold w-5'
+                            : 'bg-warm-gray-300 hover:bg-warm-gray-400 w-1.5'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                )}
               </div>
             )}
+
             {/* ========================================================= */}
             {/* 3B. SITE UPDATES (LIGHT BENTO LAYOUT)                     */}
             {/* ========================================================= */}
@@ -855,7 +958,7 @@ export function PropertyPageTemplate({
                           src={p.heroImage}
                           alt={p.name}
                           fill
-                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                          className="transition-transform duration-700 ease-out group-hover:scale-105"
                           sizes="(max-width: 768px) 100vw, 33vw"
                         />
                       )}

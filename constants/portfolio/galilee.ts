@@ -55,7 +55,7 @@ export const galilee: Property = {
   ],
   // Placeholder \u2014 real exterior/interior photography pending from Gloch,
   // same as the Our Team photos. Reusing an existing property image for now.
-  heroImage: '/properties/galilee-property-main.png',
+  heroImage: '/portfolio/the-galilee/exterior/01.png',
 
   // constants/portfolio/galilee.ts
 videoUrl: 'https://www.youtube.com/embed/uWnijCItQlQ?feature=oembed?playlist=uWnijCItQlQ&mute=0&autoplay=0&loop=no&controls=0&start=0&end=',

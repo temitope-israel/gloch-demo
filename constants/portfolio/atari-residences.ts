@@ -59,9 +59,9 @@ export const atariResidences: Property = {
     { key: 'elevator', label: 'Elevators' },
     { key: 'facility', label: 'Facility Management Services' },
   ],
-  heroImage: '/properties/atari-property-main.jpeg',
+  heroImage: '/portfolio/atari-residences/atari-property-main.jpg',
   address: '9 Maduike Street, off Raymond Njokwu Street, S.W. Ikoyi',
   ...atariResidencesAssets,
 
-    descriptionImage: '/portfolio/atari-residences/exterior/AT-03.png'
+    descriptionImage: '/portfolio/atari-residences/atari-property-main2.png'
 }

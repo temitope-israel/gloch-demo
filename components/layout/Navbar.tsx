@@ -34,7 +34,7 @@ export function Navbar() {
         className="fixed top-0 left-0 z-50 w-full border-b transition-colors duration-300"
       >
         <Container>
-          <div className="flex h-24 items-center justify-between">
+          <div className="flex h-20 items-center justify-between">
             <Logo />
 
             <div className="hidden items-center gap-8 md:flex">
