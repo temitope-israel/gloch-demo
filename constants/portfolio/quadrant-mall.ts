@@ -45,7 +45,7 @@ export const quadrantMall: Property = {
     { key: 'lounge', label: 'Rooftop Lounge' },
     { key: 'facility', label: 'Facility Management Services' },
   ],
-  heroImage: '/properties/quadrant-property-main.jpeg',
+  heroImage: '/portfolio/quadrant-mall/quadrant-property-main.jpg',
   address: '5A Admiralty Way, Lekki Phase 1, Lagos',
   ...quadrantMallAssets,
   descriptionImage: '/portfolio/quadrant-mall/exterior/quadrant-mall-1.jpg',

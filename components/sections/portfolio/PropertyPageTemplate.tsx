@@ -200,7 +200,7 @@ export function PropertyPageTemplate({
       {/* ============================================================ */}
 
       <section className="relative isolate flex h-[90vh] w-full flex-col justify-center overflow-hidden bg-black pb-16 text-white sm:h-[100vh] md:pb-20">
-        <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden select-none">
+        <div className="pointer-events-none absolute inset-0 -z-10  overflow-hidden select-none">
           <motion.div
             initial={{ scale: 1.15 }}
             animate={{ scale: 1 }}
@@ -213,7 +213,7 @@ export function PropertyPageTemplate({
                 alt={property?.name || 'Property'}
                 fill
                 priority
-                className="object-cove object-center"
+                className="object object-center"
                 sizes="100vw"
               />
             )}

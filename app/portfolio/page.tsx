@@ -38,9 +38,12 @@ export default function PortfolioPage() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="text-gold mb-4 block text-sm font-medium tracking-widest uppercase"
+              className="text-gold mb-4 block text-xs font-medium tracking-widest uppercase"
             >
+              <span className="rounded-b-button bg-gold inline-flex items-center gap-1.5 border border-[#C9A227]/40 px-3.5 py-1 font-mono text-xs font-semibold tracking-widest text-white uppercase shadow-sm backdrop-blur-md">
+
               {portfolioListing.eyebrow}
+              </span>
             </motion.span>
 
             <motion.h1

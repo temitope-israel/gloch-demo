@@ -24,6 +24,7 @@ export const quadrantMallAssets: PropertyAssets = {
       '/portfolio/quadrant-mall/site-update/QM011.jpg',
       '/portfolio/quadrant-mall/site-update/QM012.jpg',
       '/portfolio/quadrant-mall/site-update/QM013.jpg',
+      '/portfolio/quadrant-mall/site-update/QM014.jpg',
     ],
   },
 }
