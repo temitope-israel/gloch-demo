@@ -45,11 +45,11 @@ export const quadrantMall: Property = {
     { key: 'lounge', label: 'Rooftop Lounge' },
     { key: 'facility', label: 'Facility Management Services' },
   ],
-  heroImage: '/portfolio/quadrant-mall/quadrant-property-main.jpg',
+  heroImage: '/portfolio/quadrant-mall/quadrant-property-main.webp',
   address: '5A Admiralty Way, Lekki Phase 1, Lagos',
    videoUrl: '/videos/quadrant-mall-tour.mp4',
 videoTitle: 'Quadrant Mall: Virtual Tour',
-videoPoster: '/portfolio/quadrant-mall/quadrant-property-main.jpg', // optional (falls back to heroImage)
+videoPoster: '/portfolio/quadrant-mall/quadrant-property-main.webp', // optional (falls back to heroImage)
   ...quadrantMallAssets,
-  descriptionImage: '/portfolio/quadrant-mall/exterior/quadrant-mall-1.jpg',
+  descriptionImage: '/portfolio/quadrant-mall/exterior/quadrant-mall-1.webp',
 }

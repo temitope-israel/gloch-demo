@@ -65,8 +65,8 @@ export default function CeoPage() {
     eyebrow = 'LEADERSHIP & VISION',
     title = 'A Message from Our CEO',
     quote = '',
-    image = '/images/ceo.jpg', // Profile photo for the address section
-    heroImage = '/images/hero-ceo.jpg', // Dedicated Hero Banner image
+    image = '/images/ceo.webp', // Profile photo for the address section
+    heroImage = '/images/hero-ceo.webp', // Dedicated Hero Banner image
     message = [],
   } = ceoPage || {};
 

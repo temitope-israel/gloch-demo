@@ -22,7 +22,7 @@ export const services: Service[] = [
     title: 'Property Management',
     description:
       'From tenant screening to maintenance coordination, we handle the day-to-day so your investment stays protected and profitable — without demanding your time.',
-    image: '/services/property-management.jpg',
+    image: '/services/property-management.webp',
     cta: { label: 'Learn More', href: '/contact' },
   },
   {
@@ -30,7 +30,7 @@ export const services: Service[] = [
     title: 'Property Maintenance',
     description:
       'Our comprehensive maintenance services ensure your property remains in top condition, minimizing downtime and maximizing tenant satisfaction.',
-    image: '/services/property-maintenance.jpg',
+    image: '/services/property-maintenance.webp',
     cta: { label: 'Learn More', href: '/contact' },
   },
 ]

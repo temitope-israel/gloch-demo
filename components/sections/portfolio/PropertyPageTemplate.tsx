@@ -378,7 +378,7 @@ export function PropertyPageTemplate({
                   property?.descriptionImage ||
                   exteriorImages[0] ||
                   property?.heroImage ||
-                  '/placeholder.jpg'
+                  '/placeholder.webp'
                 }
                 alt={property?.name || 'Property Description'}
                 fill
@@ -1417,7 +1417,7 @@ export function PropertyPageTemplate({
 //                   property?.descriptionImage ||
 //                   exteriorImages[0] ||
 //                   property?.heroImage ||
-//                   '/placeholder.jpg'
+//                   '/placeholder.webp'
 //                 }
 //                 alt={property?.name || 'Property Description'}
 //                 fill

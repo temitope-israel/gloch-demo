@@ -209,7 +209,7 @@ export default function ContactPage() {
         <div className="absolute inset-0 z-0 overflow-hidden">
           <div className="relative h-full w-full animate-[pulse-zoom_12s_ease-in-out_infinite_alternate]">
             <Image
-              src="/images/hero-contact.jpg"
+              src="/images/hero-contact.webp"
               alt="Our Team and Location"
               fill
               priority
@@ -822,7 +822,7 @@ export default function ContactPage() {
 //         <div className="absolute inset-0 z-0 overflow-hidden">
 //           <div className="relative h-full w-full animate-[pulse-zoom_12s_ease-in-out_infinite_alternate]">
 //             <Image
-//               src="/images/hero-contact.jpg"
+//               src="/images/hero-contact.webp"
 //               alt="Our Team and Location"
 //               fill
 //               priority

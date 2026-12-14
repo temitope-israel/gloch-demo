@@ -39,7 +39,7 @@ export function Footer() {
                 className="relative flex h-30 w-[160px] transition-opacity duration-300 hover:opacity-80"
               >
                 <Image
-                  src="/logo.png"
+                  src="/logo.webp"
                   alt="Gloch Stylistic Limited"
                   fill
                   className="object-contain brightness-100 filter"

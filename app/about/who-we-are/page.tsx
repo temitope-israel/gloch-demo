@@ -100,7 +100,7 @@ export default function WhoWeArePage() {
         <div className="absolute inset-0 z-0 overflow-hidden">
           <div className="relative h-full w-full transform transition-transform duration-10000 ease-out hover:scale-105">
             <Image
-              src="/images/hero-who-we-are.jpg"
+              src="/images/hero-who-we-are.webp"
               alt={title || 'Who We Are'}
               fill
               priority
@@ -246,11 +246,11 @@ export default function WhoWeArePage() {
             <span className="text-gold mb-2 block font-mono text-xs font-semibold tracking-widest uppercase">
               FOUNDATIONAL PHILOSOPHY
             </span>
-            <h2 className="text-h1 text-white font-serif text-3xl sm:text-4xl md:text-5xl">
+            <h2 className="text-h1 font-serif text-3xl text-white sm:text-4xl md:text-5xl">
               {purpose.title}
             </h2>
             {purpose.statement && (
-              <p className="text-white mt-4 max-w-2xl text-base leading-relaxed font-light sm:text-lg">
+              <p className="mt-4 max-w-2xl text-base leading-relaxed font-light text-white sm:text-lg">
                 {purpose.statement}
               </p>
             )}

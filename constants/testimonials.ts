@@ -17,7 +17,7 @@ export const testimonials: Testimonial[] = [
     rating: 5,
     quote:
       'Gloch made what I expected to be a stressful investment feel completely manageable. Their transparency at every stage gave me real confidence.',
-    image: '/testimonials/client-1.jpg',
+    image: '/testimonials/client-1.webp',
   },
   {
     id: 't2',
@@ -26,7 +26,7 @@ export const testimonials: Testimonial[] = [
     rating: 5,
     quote:
       'From property management to closing a major deal, the team\'s attention to detail was unmatched. I recommend them without hesitation.',
-    image: '/testimonials/client-2.jpg',
+    image: '/testimonials/client-2.webp',
   },
   {
     id: 't3',
@@ -35,7 +35,7 @@ export const testimonials: Testimonial[] = [
     rating: 5,
     quote:
       'What stood out was how clearly they communicated. No jargon, no pressure — just honest guidance through a significant investment.',
-    image: '/testimonials/client-3.jpg',
+    image: '/testimonials/client-3.webp',
   },
   {
     id: 't4',
@@ -44,6 +44,6 @@ export const testimonials: Testimonial[] = [
     rating: 4,
     quote:
       'A genuinely professional experience from start to finish. Gloch\'s market knowledge saved me from a couple of costly mistakes.',
-    image: '/testimonials/client-4.jpg',
+    image: '/testimonials/client-4.webp',
   },
 ]

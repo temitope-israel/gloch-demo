@@ -44,8 +44,8 @@ export const sarrieApartments: Property = {
     { key: 'gym', label: 'Gymnasium' },
     { key: 'lighting', label: 'Day and Night Light Sensors' },
   ],
-  heroImage: '/properties/sarrie-property-main.jpg',
+  heroImage: '/properties/sarrie-property-main.webp',
   address: '8 Onitana Road, off Mobolaji Johnson Avenue, by Ikoyi Club Road, Ikoyi',
   ...sarrieApartmentsAssets,
-  descriptionImage: '/portfolio/sarrie-apartments/exterior/sarrie-1.jpg',
+  descriptionImage: '/portfolio/sarrie-apartments/exterior/sarrie-1.webp',
 }

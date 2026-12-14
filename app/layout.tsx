@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     siteName: 'Gloch Stylistic Limited',
     images: [
       {
-        url: '/og-image.jpg', // 1200x630px, created below
+        url: '/og-image.webp', // 1200x630px, created below
         width: 1200,
         height: 630,
         alt: 'Gloch Stylistic Limited',
@@ -81,12 +81,12 @@ export const metadata: Metadata = {
     title: 'Gloch Stylistic Limited | Luxury Real Estate, Lagos',
     description:
       'Trusted luxury real estate management and development services in Lagos, Nigeria.',
-    images: ['/og-image.jpg'],
+    images: ['/og-image.webp'],
   },
 
   icons: {
     icon: '/favicon.ico',
-    apple: '/apple-touch-icon.png',
+    apple: '/apple-touch-icon.webp',
   },
 
   // Tells search engines this is the canonical/preferred URL for this
@@ -105,10 +105,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         className={`${playfair.variable} ${inter.variable} bg-background text-foreground font-sans`}
       >
         <Navbar />
-        <SmoothScroll>
-
-        {children}
-        </SmoothScroll>
+        <SmoothScroll>{children}</SmoothScroll>
         <Footer />
         <WhatsAppButton />
       </body>

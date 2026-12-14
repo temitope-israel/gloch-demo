@@ -45,11 +45,11 @@ export const sirius: Property = {
     { key: 'facility', label: 'Facility Management' },
     { key: 'elevator', label: 'Elevator Access' },
   ],
-  heroImage: '/properties/sirius-property-main.jpg',
+  heroImage: '/properties/sirius-property-main.webp',
   address: '7 Manuwa Street, off Awolowo Way, South-West Ikoyi, Lagos',
   videoUrl: 'https://www.youtube.com/embed/3mprWoojxO0?feature=oembed?playlist=3mprWoojxO0&mute=0&autoplay=0&loop=no&controls=0&start=0&end=',
   videoTitle: 'The Sirius: Site Tour',
   ...siriusAssets,
 
-  descriptionImage: '/portfolio/the-sirius/interior/the-Sirius-02.jpg'
+  descriptionImage: '/portfolio/the-sirius/interior/the-Sirius-02.webp'
 }

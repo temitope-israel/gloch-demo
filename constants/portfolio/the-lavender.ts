@@ -55,5 +55,5 @@ export const lavender: Property = {
   heroImage: '/properties/lavender-property-main.webp',
   address: '9b Idejo Street, Victoria Island, Lagos 100001',
   ...lavenderAssets,
-  descriptionImage: '/portfolio/the-lavender/exterior/lavender-residence3.jpg'
+  descriptionImage: '/portfolio/the-lavender/exterior/lavender-residence3.webp'
 }

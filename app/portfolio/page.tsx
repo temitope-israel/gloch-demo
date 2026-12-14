@@ -22,7 +22,7 @@ export default function PortfolioPage() {
       <section className="relative flex min-h-screen items-center overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <Image
-            src="/hero/portfolio-hero.jpg"
+            src="/hero/portfolio-hero.webp"
             alt=""
             fill
             priority
@@ -41,8 +41,7 @@ export default function PortfolioPage() {
               className="text-gold mb-4 block text-xs font-medium tracking-widest uppercase"
             >
               <span className="rounded-b-button bg-gold inline-flex items-center gap-1.5 border border-[#C9A227]/40 px-3.5 py-1 font-mono text-xs font-semibold tracking-widest text-white uppercase shadow-sm backdrop-blur-md">
-
-              {portfolioListing.eyebrow}
+                {portfolioListing.eyebrow}
               </span>
             </motion.span>
 

@@ -59,13 +59,13 @@ export const atariResidences: Property = {
     { key: 'elevator', label: 'Elevators' },
     { key: 'facility', label: 'Facility Management Services' },
   ],
-  heroImage: '/portfolio/atari-residences/atari-property-main.jpg',
+  heroImage: '/portfolio/atari-residences/atari-property-main.webp',
   address: '9 Maduike Street, off Raymond Njokwu Street, S.W. Ikoyi',
   ...atariResidencesAssets,
 
   videoUrl: '/videos/atari-tour.mp4',
 videoTitle: 'Atari Residences: Virtual Tour',
-videoPoster: '/portfolio/atari-residences/atari-property-main.jpg', // optional (falls back to heroImage)
+videoPoster: '/portfolio/atari-residences/atari-property-main.webp', // optional (falls back to heroImage)
 
-    descriptionImage: '/portfolio/atari-residences/atari-property-main2.png'
+    descriptionImage: '/portfolio/atari-residences/atari-property-main2.webp'
 }

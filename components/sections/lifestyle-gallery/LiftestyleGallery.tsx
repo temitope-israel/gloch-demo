@@ -15,29 +15,29 @@ export interface GalleryImage {
 const galleryImages: GalleryImage[] = [
   {
     id: 'hero',
-    src: '/images/gallery/living.jpg',
+    src: '/images/gallery/living.webp',
     alt: 'Inspiring the best of living',
     caption: 'Inspiring the best of living',
   },
   {
     id: 'top-left',
-    src: '/images/gallery/lifestyle-1.jpg',
+    src: '/images/gallery/lifestyle-1.webp',
     alt: "Celebrate life's special moments",
     caption: "Celebrate life's special moments",
   },
   {
     id: 'top-right',
-    src: '/images/gallery/lifestyle-4.jpg',
+    src: '/images/gallery/lifestyle-4.webp',
     alt: 'Active cycling lifestyle',
   },
   {
     id: 'bottom-left',
-    src: '/images/gallery/lifestyle-3.jpg',
+    src: '/images/gallery/lifestyle-3.webp',
     alt: 'Family walking outdoors',
   },
   {
     id: 'bottom-right',
-    src: '/images/gallery/lifestyle-2.jpg',
+    src: '/images/gallery/lifestyle-2.webp',
     alt: 'Curated experiences just for you',
     caption: 'Curated experiences just for you',
   },

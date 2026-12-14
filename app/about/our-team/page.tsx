@@ -51,7 +51,7 @@ export default function OurTeamPage() {
         <div className="absolute inset-0 z-0 overflow-hidden">
           <div className="relative h-full w-full transform transition-transform duration-10000 ease-out hover:scale-105">
             <Image
-              src="/images/hero-our-team.jpg"
+              src="/images/hero-our-team.webp"
               alt={ourTeamPage.title || 'Our Leadership'}
               fill
               priority
@@ -277,7 +277,7 @@ export default function OurTeamPage() {
 //         <div className="absolute inset-0 z-0 overflow-hidden">
 //           <div className="relative h-full w-full transform transition-transform duration-10000 ease-out hover:scale-105">
 //             <Image
-//               src="/images/hero-our-team.jpg"
+//               src="/images/hero-our-team.webp"
 //               alt={ourTeamPage.title || 'Our Leadership'}
 //               fill
 //               priority
@@ -505,7 +505,7 @@ export default function OurTeamPage() {
 //         <div className="absolute inset-0 z-0 overflow-hidden">
 //           <div className="relative h-full w-full transform transition-transform duration-10000 ease-out hover:scale-105">
 //             <Image
-//               src="/images/hero-our-team.jpg"
+//               src="/images/hero-our-team.webp"
 //               alt={ourTeamPage.title || 'Our Leadership'}
 //               fill
 //               priority
@@ -728,7 +728,7 @@ export default function OurTeamPage() {
 //         <div className="absolute inset-0 z-0 overflow-hidden">
 //           <div className="relative h-full w-full transform transition-transform duration-10000 ease-out hover:scale-105">
 //             <Image
-//               src="/images/hero-our-team.jpg"
+//               src="/images/hero-our-team.webp"
 //               alt={ourTeamPage.title || 'Our Leadership'}
 //               fill
 //               priority

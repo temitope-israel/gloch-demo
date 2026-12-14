@@ -48,9 +48,9 @@ export const elythApartments: Property = {
     { key: 'cctv', label: 'CCTV Surveillance' },
     { key: 'facility', label: 'Facility Management Services' },
   ],
-  heroImage: '/properties/elyth-property-main.jpeg',
+  heroImage: '/properties/elyth-property-main.webp',
   address: '4 Prince Sanmi Harrison Avenue, off Freedom Way, Lekki Phase 1, Lagos',
   ...elythApartmentsAssets,
 
-  descriptionImage: '/portfolio/elyth-apartments/interior/Elyth01.jpg'
+  descriptionImage: '/portfolio/elyth-apartments/interior/Elyth01.webp'
 }
