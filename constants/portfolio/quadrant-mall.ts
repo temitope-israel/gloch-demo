@@ -47,6 +47,9 @@ export const quadrantMall: Property = {
   ],
   heroImage: '/portfolio/quadrant-mall/quadrant-property-main.jpg',
   address: '5A Admiralty Way, Lekki Phase 1, Lagos',
+   videoUrl: '/videos/quadrant-mall-tour.mp4',
+videoTitle: 'Quadrant Mall: Virtual Tour',
+videoPoster: '/portfolio/quadrant-mall/quadrant-property-main.jpg', // optional (falls back to heroImage)
   ...quadrantMallAssets,
   descriptionImage: '/portfolio/quadrant-mall/exterior/quadrant-mall-1.jpg',
 }

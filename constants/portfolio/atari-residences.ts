@@ -63,5 +63,9 @@ export const atariResidences: Property = {
   address: '9 Maduike Street, off Raymond Njokwu Street, S.W. Ikoyi',
   ...atariResidencesAssets,
 
+  videoUrl: '/videos/atari-tour.mp4',
+videoTitle: 'Atari Residences: Virtual Tour',
+videoPoster: '/portfolio/atari-residences/atari-property-main.jpg', // optional (falls back to heroImage)
+
     descriptionImage: '/portfolio/atari-residences/atari-property-main2.png'
 }
