@@ -215,7 +215,7 @@ export function PropertyPageTemplate({
       {/* ============================================================ */}
       {/* 1. HERO BANNER                                               */}
       {/* ============================================================ */}
-      <section className="relative isolate flex h-[90vh] w-full flex-col justify-center overflow-hidden bg-black pb-16 text-white sm:h-[100vh] md:pb-20">
+      <section className="relative isolate flex aspect-[3/4] w-full flex-col justify-center overflow-hidden bg-black py-12 text-white sm:py-0 sm:pb-16 md:aspect-3/2 md:pb-20">
         <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden select-none">
           <motion.div
             initial={{ scale: 1.15 }}
@@ -229,7 +229,7 @@ export function PropertyPageTemplate({
                 alt={property?.name || 'Property'}
                 fill
                 priority
-                className="object object-center"
+                className="object-cove object-center"
                 sizes="100vw"
               />
             )}
@@ -245,10 +245,10 @@ export function PropertyPageTemplate({
               initial={{ opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0, ease: [0.16, 1, 0.3, 1] }}
-              className="mb-4 flex flex-wrap items-center gap-3"
+              className="mb-3 flex flex-wrap items-center gap-3 sm:mb-4"
             >
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C9A227]/40 bg-[#C9A227]/10 px-3.5 py-1 font-mono text-xs font-semibold tracking-widest text-white uppercase shadow-sm backdrop-blur-md">
-                <MapPin className="h-3.5 w-3.5 text-white" />
+              <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-[#C9A227]/40 bg-[#C9A227]/10 px-3 py-1 font-mono text-[11px] font-semibold tracking-widest text-white uppercase shadow-sm backdrop-blur-md sm:mt-4 sm:px-3.5 sm:text-xs">
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-white" />
                 {property?.location}
               </span>
             </motion.div>
@@ -257,9 +257,9 @@ export function PropertyPageTemplate({
               initial={{ opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0, ease: [0.16, 1, 0.3, 1] }}
-              className="mb-4 flex flex-wrap items-center gap-3"
+              className="mb-3 flex flex-wrap items-center gap-3 sm:mb-4"
             >
-              <span className="rounded-b-button bg-gold inline-flex items-center gap-1.5 border border-[#C9A227]/40 px-3.5 py-1 font-mono text-xs font-semibold tracking-widest text-white uppercase shadow-sm backdrop-blur-md">
+              <span className="rounded-b-button bg-gold inline-flex items-center gap-1.5 border border-[#C9A227]/40 px-3 py-1 font-mono text-[11px] font-semibold tracking-widest text-white uppercase shadow-sm backdrop-blur-md sm:px-3.5 sm:text-xs">
                 <Building2 className="h-3.5 w-3.5 text-white" />
                 {property?.stats.totalFloors}
               </span>
@@ -269,7 +269,7 @@ export function PropertyPageTemplate({
               initial={{ opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="font-serif text-4xl leading-[1.1] font-medium tracking-tight text-white drop-shadow-md sm:text-6xl lg:text-7xl"
+              className="font-serif text-3xl leading-[1.1] font-medium tracking-tight text-white drop-shadow-md sm:text-5xl lg:text-7xl"
             >
               {property?.name}
             </motion.h1>
@@ -278,7 +278,7 @@ export function PropertyPageTemplate({
               initial={{ opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-4 max-w-2xl text-base leading-relaxed font-light text-white sm:text-lg"
+              className="mt-3 max-w-2xl text-sm leading-relaxed font-light text-white sm:mt-4 sm:text-base lg:text-lg"
             >
               {property?.overviewTitle}
             </motion.p>
@@ -287,13 +287,13 @@ export function PropertyPageTemplate({
               initial={{ opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-6 flex flex-wrap items-center gap-4"
+              className="mt-5 flex flex-wrap items-center gap-4 sm:mt-6"
             >
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group bg-gold hover:bg-gold/90 inline-flex items-center gap-2.5 rounded-xl px-7 py-4 font-mono text-xs font-semibold tracking-wider text-black uppercase transition-all duration-300 hover:shadow-lg hover:shadow-[#C9A227]/20 active:scale-[0.98]"
+                className="group bg-gold hover:bg-gold/90 inline-flex items-center gap-2.5 rounded-xl px-5 py-3.5 font-mono text-[11px] font-semibold tracking-wider text-black uppercase transition-all duration-300 hover:shadow-lg hover:shadow-[#C9A227]/20 active:scale-[0.98] sm:px-7 sm:py-4 sm:text-xs"
               >
                 <span>Schedule Inspection</span>
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -302,13 +302,13 @@ export function PropertyPageTemplate({
           </div>
 
           {/* Status Badge - Fixed to Bottom Right inside Container */}
-          <div className="mt-8 md:absolute md:right-8 md:bottom-12 md:mt-0">
+          <div className="mt-6 md:absolute md:right-8 md:bottom-12 md:mt-0">
             <motion.div
               initial={{ opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
             >
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-black px-3.5 py-1 font-mono text-xs font-medium tracking-widest text-white uppercase backdrop-blur-md">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-black px-3 py-1 font-mono text-[11px] font-medium tracking-widest text-white uppercase backdrop-blur-md sm:px-3.5 sm:text-xs">
                 <Building2 className="h-3.5 w-3.5 text-white" />
                 {property?.stats?.status}
               </span>
@@ -320,28 +320,28 @@ export function PropertyPageTemplate({
       {/* ========================================================= */}
       {/* 2. OVERVIEW & DESCRIPTION IMAGE (SIDE BY SIDE) + AMENITIES */}
       {/* ========================================================= */}
-      <Section className="relative z-20 bg-white pt-16 pb-16 lg:pt-24 lg:pb-20">
+      <Section className="relative z-20 bg-white pt-12 pb-12 sm:pt-16 sm:pb-16 lg:pt-24 lg:pb-20">
         <Container>
           {/* TOP BLOCK: DESCRIPTION IMAGE & OVERVIEW SIDE-BY-SIDE */}
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-4">
+          <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-4">
             {/* RIGHT COLUMN: PROPERTY OVERVIEW (7 COLUMNS) */}
             <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.2 }}
               variants={fadeInUpVariants}
-              className="space-y-6 lg:col-span-7"
+              className="space-y-5 sm:space-y-6 lg:col-span-7"
             >
               <div>
-                <span className="text-gold flex items-center gap-2 font-mono text-xs font-semibold tracking-widest uppercase">
+                <span className="text-gold flex items-center gap-2 font-mono text-[11px] font-semibold tracking-widest uppercase sm:text-xs">
                   <Sparkles className="h-4 w-4" /> Property Overview
                 </span>
-                <h2 className="text-ink mt-2 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
+                <h2 className="text-ink mt-2 font-serif text-2xl font-medium tracking-tight sm:text-3xl lg:text-4xl">
                   {property?.overviewTitle || property?.name}
                 </h2>
               </div>
 
-              <div className="text-warm-gray-700 space-y-4 text-base leading-relaxed font-light">
+              <div className="text-warm-gray-700 space-y-4 text-[15px] leading-relaxed font-light sm:text-base">
                 {descriptionList.slice(0, 2).map((paragraph, index) => (
                   <p key={index}>{paragraph}</p>
                 ))}
@@ -349,13 +349,13 @@ export function PropertyPageTemplate({
 
               {/* Downloads / Action Buttons */}
               {property?.brochures && property.brochures.length > 0 && (
-                <div className="flex flex-col gap-3 pt-4 sm:flex-row sm:flex-wrap">
+                <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:pt-4">
                   {property.brochures.map((b) => (
                     <a
                       key={b.href}
                       href={b.href}
                       download
-                      className="border-warm-gray-400 hover:border-gold hover:bg-gold/10 text-ink inline-flex items-center justify-center gap-2.5 rounded-none border bg-white px-6 py-3 font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-300"
+                      className="border-warm-gray-400 hover:border-gold hover:bg-gold/10 text-ink inline-flex items-center justify-center gap-2.5 rounded-none border bg-white px-5 py-3 font-mono text-[11px] font-semibold tracking-wider uppercase transition-all duration-300 sm:px-6 sm:text-xs"
                     >
                       <Download className="text-gold h-4 w-4" aria-hidden />
                       {b.label}
@@ -371,7 +371,7 @@ export function PropertyPageTemplate({
               whileInView="visible"
               viewport={{ once: true, amount: 0.2 }}
               variants={fadeInUpVariants}
-              className="relative h-full w-full overflow-hidden rounded-2xl shadow-lg lg:col-span-5"
+              className="relative aspect-[4/3] h-full w-full overflow-hidden rounded-2xl shadow-lg sm:aspect-[16/10] lg:col-span-5 lg:aspect-auto lg:min-h-[420px]"
             >
               <Image
                 src={
@@ -382,7 +382,7 @@ export function PropertyPageTemplate({
                 }
                 alt={property?.name || 'Property Description'}
                 fill
-                className="transition-transform duration-700 hover:scale-105"
+                className="object-cover transition-transform duration-700 hover:scale-105"
                 sizes="(max-width: 1024px) 100vw, 40vw"
               />
             </motion.div>
@@ -394,19 +394,19 @@ export function PropertyPageTemplate({
               whileInView="visible"
               viewport={{ once: true, amount: 0.2 }}
               variants={fadeInUpVariants}
-              className="border-warm-gray-200/80 mt-16 w-full min-w-0 border-t pt-8"
+              className="border-warm-gray-200/80 mt-12 w-full min-w-0 border-t pt-6 sm:mt-16 sm:pt-8"
             >
-              <div className="mb-6 flex items-center justify-between">
-                <h3 className="text-ink font-serif text-2xl font-semibold tracking-wider uppercase">
+              <div className="mb-5 flex items-center justify-between sm:mb-6">
+                <h3 className="text-ink font-serif text-xl font-semibold tracking-wider uppercase sm:text-2xl">
                   FEATURES
                 </h3>
               </div>
 
-              <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
                 {featuresList.map((feature, idx) => (
                   <li
                     key={idx}
-                    className="border-warm-gray-200 hover:border-gold flex items-start gap-3 rounded-xl border bg-white p-4 shadow-xs transition-colors duration-300"
+                    className="border-warm-gray-200 hover:border-gold flex items-start gap-3 rounded-xl border bg-white p-3.5 shadow-xs transition-colors duration-300 sm:p-4"
                   >
                     <span className="bg-gold/10 text-gold mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full">
                       <Check className="h-3.5 w-3.5 stroke-[2.5]" />
@@ -426,10 +426,10 @@ export function PropertyPageTemplate({
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
             variants={fadeInUpVariants}
-            className="border-warm-gray-200/80 mt-16 w-full min-w-0 border-t pt-8"
+            className="border-warm-gray-200/80 mt-12 w-full min-w-0 border-t pt-6 sm:mt-16 sm:pt-8"
           >
-            <div className="mb-6 flex items-center justify-between">
-              <h3 className="text-ink font-serif text-2xl font-semibold tracking-wider uppercase">
+            <div className="mb-5 flex items-center justify-between sm:mb-6">
+              <h3 className="text-ink font-serif text-xl font-semibold tracking-wider uppercase sm:text-2xl">
                 AMENITIES
               </h3>
             </div>
@@ -448,11 +448,11 @@ export function PropertyPageTemplate({
                   return (
                     <div
                       key={`${amenity.key}-${i}`}
-                      className={`w-1/2 max-w-[180px] min-w-[50%] shrink-0 px-1 sm:w-1/3 sm:min-w-[33.333%] lg:w-1/5 lg:min-w-[20%] ${
+                      className={`w-1/2 min-w-[50%] shrink-0 px-1 sm:w-1/3 sm:min-w-[33.333%] lg:w-1/5 lg:min-w-[20%] ${
                         isPageStart ? 'snap-start' : ''
                       }`}
                     >
-                      <div className="group border-warm-gray-200 hover:border-gold flex h-[100px] w-full flex-col items-center justify-center rounded-xl border bg-white p-2.5 shadow-xs transition-all duration-300 hover:shadow-md sm:h-[130px]">
+                      <div className="group border-warm-gray-200 hover:border-gold flex h-[96px] w-full flex-col items-center justify-center rounded-xl border bg-white p-2.5 shadow-xs transition-all duration-300 hover:shadow-md sm:h-[130px]">
                         <div className="text-warm-gray-700 group-hover:text-gold mb-1.5 transition-colors duration-300">
                           <IconComponent className="h-5 w-5 stroke-[1.25] sm:h-6 sm:w-6" />
                         </div>
@@ -467,7 +467,7 @@ export function PropertyPageTemplate({
 
               {/* Pagination Indicators */}
               {totalAmenityPages > 1 && (
-                <div className="mt-6 flex items-center justify-center gap-2">
+                <div className="mt-5 flex items-center justify-center gap-2 sm:mt-6">
                   {Array.from({ length: totalAmenityPages }).map((_, idx) => (
                     <button
                       key={idx}
@@ -498,10 +498,10 @@ export function PropertyPageTemplate({
               <div className="w-full space-y-4 sm:space-y-6">
                 <div className="flex items-end justify-between gap-4">
                   <div>
-                    <span className="text-gold font-mono text-xs tracking-widest uppercase">
+                    <span className="text-gold font-mono text-[11px] tracking-widest uppercase sm:text-xs">
                       VISUAL EXHIBIT
                     </span>
-                    <h3 className="text-ink font-serif text-2xl font-medium sm:text-3xl">
+                    <h3 className="text-ink font-serif text-xl font-medium sm:text-2xl lg:text-3xl">
                       Exterior Architecture
                     </h3>
                   </div>
@@ -548,17 +548,17 @@ export function PropertyPageTemplate({
                       <div
                         key={idx}
                         onClick={() => setSelectedImage(src)}
-                        className="group relative h-[300px] w-full min-w-full shrink-0 cursor-pointer snap-center overflow-hidden shadow-sm sm:h-[70vh] sm:max-h-[650px] sm:min-h-[580px]"
+                        className="group relative aspect-3/2 w-full min-w-full shrink-0 cursor-pointer snap-center overflow-hidden shadow-sm"
                       >
                         <Image
                           src={src}
                           alt={`${property.name} Exterior ${idx + 1}`}
                           fill
-                          className="object-cover transition-transform duration-700 group-hover:scale-105 sm:object-fill"
+                          className="object transition-transform duration-700 group-hover:scale-105"
                           sizes="100vw"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                        <div className="absolute right-4 bottom-4 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100 sm:right-6 sm:bottom-6 sm:h-11 sm:w-11">
+                        <div className="absolute right-3 bottom-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white opacity-100 backdrop-blur-md transition-opacity duration-300 sm:right-6 sm:bottom-6 sm:h-11 sm:w-11 sm:opacity-0 sm:group-hover:opacity-100">
                           <Maximize2 className="h-4 w-4 sm:h-5 sm:w-5" />
                         </div>
                       </div>
@@ -593,10 +593,10 @@ export function PropertyPageTemplate({
               <div className="w-full space-y-4 sm:space-y-6">
                 <div className="flex items-end justify-between gap-4">
                   <div>
-                    <span className="text-gold font-mono text-xs tracking-widest uppercase">
+                    <span className="text-gold font-mono text-[11px] tracking-widest uppercase sm:text-xs">
                       INTERIOR SPACES
                     </span>
-                    <h3 className="text-ink font-serif text-2xl font-medium sm:text-3xl">
+                    <h3 className="text-ink font-serif text-xl font-medium sm:text-2xl lg:text-3xl">
                       Living & Finishes
                     </h3>
                   </div>
@@ -643,17 +643,17 @@ export function PropertyPageTemplate({
                       <div
                         key={idx}
                         onClick={() => setSelectedImage(src)}
-                        className="group relative h-[300px] w-full min-w-full shrink-0 cursor-pointer snap-center overflow-hidden shadow-sm sm:h-[80vh] sm:max-h-[650px] sm:min-h-[580px]"
+                        className="group relative aspect-3/2 w-full min-w-full shrink-0 cursor-pointer snap-center overflow-hidden shadow-sm"
                       >
                         <Image
                           src={src}
                           alt={`${property.name} Interior ${idx + 1}`}
                           fill
-                          className="object-cover transition-transform duration-700 group-hover:scale-105 sm:object-fill"
+                          className="object-cover transition-transform duration-700 group-hover:scale-105"
                           sizes="100vw"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                        <div className="absolute right-4 bottom-4 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100 sm:right-6 sm:bottom-6 sm:h-11 sm:w-11">
+                        <div className="absolute right-3 bottom-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white opacity-100 backdrop-blur-md transition-opacity duration-300 sm:right-6 sm:bottom-6 sm:h-11 sm:w-11 sm:opacity-0 sm:group-hover:opacity-100">
                           <Maximize2 className="h-4 w-4 sm:h-5 sm:w-5" />
                         </div>
                       </div>
@@ -687,26 +687,26 @@ export function PropertyPageTemplate({
             {/* 3B. SITE UPDATES (LIGHT BENTO LAYOUT)                     */}
             {/* ========================================================= */}
             {siteUpdateImages.length > 0 && (
-              <Section className="bg-surface border-warm-gray-200/80 relative z-20 border-t py-16 lg:py-22">
+              <Section className="bg-surface border-warm-gray-200/80 relative z-20 border-t py-12 sm:py-16 lg:py-22">
                 <Container>
-                  <div className="space-y-8">
+                  <div className="space-y-6 sm:space-y-8">
                     {/* Header */}
-                    <div className="flex flex-wrap items-end justify-between gap-4">
+                    <div className="flex flex-wrap items-end justify-between gap-3 sm:gap-4">
                       <div>
-                        <span className="text-gold font-mono text-xs tracking-widest uppercase">
+                        <span className="text-gold font-mono text-[11px] tracking-widest uppercase sm:text-xs">
                           CONSTRUCTION PROGRESS
                         </span>
-                        <h3 className="text-ink mt-1 font-serif text-3xl font-medium">
+                        <h3 className="text-ink mt-1 font-serif text-2xl font-medium sm:text-3xl">
                           Site Updates
                         </h3>
                       </div>
-                      <span className="text-warm-gray-500 font-mono text-xs tracking-wider uppercase">
+                      <span className="text-warm-gray-500 font-mono text-[11px] tracking-wider uppercase sm:text-xs">
                         {siteUpdateImages.length} Progress Photos
                       </span>
                     </div>
 
                     {/* Bento Grid: 1 Large Featured Photo + Supporting Thumbnails */}
-                    <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+                    <div className="grid grid-cols-2 gap-2.5 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
                       {visibleSiteUpdates.map((src, idx) => {
                         const isFeatured = idx === 0;
 
@@ -718,7 +718,7 @@ export function PropertyPageTemplate({
                             viewport={{ once: true, amount: 0.15 }}
                             transition={{ duration: 0.5, delay: (idx % 4) * 0.05 }}
                             onClick={() => setSelectedImage(src)}
-                            className={`group border-warm-gray-200 bg-warm-gray-100 relative cursor-pointer overflow-hidden rounded-2xl border shadow-xs ${
+                            className={`group border-warm-gray-200 bg-warm-gray-100 relative cursor-pointer overflow-hidden rounded-xl border shadow-xs sm:rounded-2xl ${
                               isFeatured
                                 ? 'col-span-2 row-span-2 aspect-[4/3] lg:aspect-auto lg:min-h-[360px]'
                                 : 'aspect-[4/3]'
@@ -736,7 +736,7 @@ export function PropertyPageTemplate({
                               }
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                            <div className="absolute right-3 bottom-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-white opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100">
+                            <div className="absolute right-2.5 bottom-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white opacity-100 backdrop-blur-md transition-opacity duration-300 sm:right-3 sm:bottom-3 sm:h-9 sm:w-9 sm:opacity-0 sm:group-hover:opacity-100">
                               <Maximize2 className="h-4 w-4" />
                             </div>
                           </motion.div>
@@ -749,7 +749,7 @@ export function PropertyPageTemplate({
                       <div className="flex justify-center pt-2">
                         <button
                           onClick={() => setShowAllSiteUpdates((prev) => !prev)}
-                          className="border-warm-gray-300 hover:border-gold hover:bg-gold/10 text-ink inline-flex items-center gap-2 rounded-xl border bg-white px-7 py-3 font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-300"
+                          className="border-warm-gray-300 hover:border-gold hover:bg-gold/10 text-ink inline-flex w-full items-center justify-center gap-2 rounded-xl border bg-white px-6 py-3 font-mono text-[11px] font-semibold tracking-wider uppercase transition-all duration-300 sm:w-auto sm:px-7 sm:text-xs"
                         >
                           {showAllSiteUpdates
                             ? 'Show Fewer Photos'
@@ -773,7 +773,7 @@ export function PropertyPageTemplate({
           const { isEmbed, src } = normalizeVideoSource(property.videoUrl);
 
           return (
-            <Section className="relative z-20 bg-white py-16 lg:py-20">
+            <Section className="relative z-20 bg-white py-12 sm:py-16 lg:py-20">
               <Container>
                 <motion.div
                   initial={{ opacity: 0, y: 28 }}
@@ -782,14 +782,14 @@ export function PropertyPageTemplate({
                   transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                   className="w-full"
                 >
-                  <span className="text-gold font-mono text-xs tracking-widest uppercase">
+                  <span className="text-gold font-mono text-[11px] tracking-widest uppercase sm:text-xs">
                     CINEMATIC TOUR
                   </span>
-                  <h2 className="text-ink mt-1 mb-6 font-serif text-2xl font-medium sm:text-3xl">
+                  <h2 className="text-ink mt-1 mb-5 font-serif text-xl font-medium sm:mb-6 sm:text-2xl lg:text-3xl">
                     {property.videoTitle || `Experience ${property.name}`}
                   </h2>
 
-                  <div className="aspect-[21/9] w-full overflow-hidden rounded-3xl border border-[#C9A227]/30 bg-black shadow-2xl">
+                  <div className="aspect-video w-full overflow-hidden rounded-xl border border-[#C9A227]/30 bg-black shadow-xl sm:rounded-2xl lg:aspect-[21/9] lg:rounded-3xl lg:shadow-2xl">
                     {isEmbed ? (
                       <iframe
                         src={src}
@@ -822,7 +822,7 @@ export function PropertyPageTemplate({
       {/* 5. LOCATION & MAP SECTION                                 */}
       {/* ========================================================= */}
       {property?.address && (
-        <Section className="relative z-20 bg-transparent py-16 lg:py-24">
+        <Section className="relative z-20 bg-transparent py-12 sm:py-16 lg:py-24">
           <Container>
             <motion.div
               initial={{ opacity: 0, y: 28 }}
@@ -831,16 +831,16 @@ export function PropertyPageTemplate({
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               className="flex flex-col"
             >
-              <div className="mb-6">
-                <span className="text-gold mb-2 block font-mono text-xs font-semibold tracking-widest uppercase">
+              <div className="mb-5 sm:mb-6">
+                <span className="text-gold mb-2 block font-mono text-[11px] font-semibold tracking-widest uppercase sm:text-xs">
                   LOCATION & DIRECTIONS
                 </span>
-                <h2 className="text-foreground font-serif text-2xl font-medium sm:text-3xl">
+                <h2 className="text-foreground font-serif text-xl font-medium sm:text-2xl lg:text-3xl">
                   Visit {property.name}
                 </h2>
               </div>
 
-              <div className="border-warm-gray-200 bg-background relative flex min-h-[420px] w-full flex-col overflow-hidden rounded-3xl border shadow-sm sm:min-h-[480px]">
+              <div className="border-warm-gray-200 bg-background relative flex min-h-[380px] w-full flex-col overflow-hidden rounded-2xl border shadow-sm sm:min-h-[480px] lg:rounded-3xl">
                 <iframe
                   title={`${property.name} Location Map`}
                   src={`https://maps.google.com/maps?q=${encodeURIComponent(
@@ -848,13 +848,13 @@ export function PropertyPageTemplate({
                   )}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
                   width="100%"
                   height="100%"
-                  className="min-h-[340px] flex-1 border-0"
+                  className="min-h-[300px] flex-1 border-0 sm:min-h-[340px]"
                   allowFullScreen
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                 />
 
-                <div className="border-warm-gray-200 bg-surface flex flex-col gap-2.5 border-t px-6 py-4">
+                <div className="border-warm-gray-200 bg-surface flex flex-col gap-2.5 border-t px-4 py-4 sm:px-6">
                   <div className="flex items-start gap-2.5">
                     <MapPin className="text-gold mt-0.5 h-4 w-4 shrink-0" />
                     <span className="text-foreground font-serif text-sm leading-relaxed">
@@ -868,7 +868,7 @@ export function PropertyPageTemplate({
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-warm-gray-700 hover:text-gold inline-flex items-center gap-1.5 self-start font-sans text-xs transition-colors"
+                    className="text-warm-gray-700 hover:text-gold inline-flex items-center gap-1.5 self-start py-1 font-sans text-xs transition-colors"
                   >
                     <span>Open in Maps</span>
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -883,26 +883,26 @@ export function PropertyPageTemplate({
       {/* ========================================================= */}
       {/* 6. INVESTMENT ADVANTAGES & CALL TO ACTION                */}
       {/* ========================================================= */}
-      <Section className="relative z-20 bg-transparent py-20">
+      <Section className="relative z-20 bg-transparent py-12 sm:py-16 lg:py-20">
         <Container>
-          <div className="bg-ink relative overflow-hidden rounded-3xl border border-[#C9A227]/30 p-8 text-white shadow-2xl sm:p-12 lg:p-16">
-            <div className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-[#C9A227]/10 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-[#C9A227]/10 blur-3xl" />
+          <div className="bg-ink relative overflow-hidden rounded-2xl border border-[#C9A227]/30 p-5 text-white shadow-2xl sm:rounded-3xl sm:p-10 lg:p-16">
+            <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#C9A227]/10 blur-3xl sm:h-96 sm:w-96" />
+            <div className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-[#C9A227]/10 blur-3xl sm:h-96 sm:w-96" />
 
-            <div className="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-              <div className="space-y-6 lg:col-span-7">
-                <span className="text-gold inline-flex items-center gap-2 rounded-full border border-[#C9A227]/40 bg-[#C9A227]/10 px-3.5 py-1 font-mono text-xs font-semibold tracking-widest uppercase">
+            <div className="relative z-10 grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12">
+              <div className="space-y-5 sm:space-y-6 lg:col-span-7">
+                <span className="text-gold inline-flex items-center gap-2 rounded-full border border-[#C9A227]/40 bg-[#C9A227]/10 px-3 py-1 font-mono text-[11px] font-semibold tracking-widest uppercase sm:px-3.5 sm:text-xs">
                   <Sparkles className="h-3.5 w-3.5" /> Competitive Edge
                 </span>
-                <h2 className="font-serif text-3xl leading-tight font-medium sm:text-5xl">
+                <h2 className="font-serif text-2xl leading-tight font-medium sm:text-4xl lg:text-5xl">
                   Why Invest in {property?.name}?
                 </h2>
 
-                <div className="grid grid-cols-1 gap-4 pt-4 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2 sm:gap-4 sm:pt-4">
                   {keyAdvantagesList.map((adv, idx) => (
                     <div
                       key={idx}
-                      className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-4 backdrop-blur-xs"
+                      className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-xs sm:p-4"
                     >
                       <Check className="text-gold mt-0.5 h-5 w-5 shrink-0" />
                       <span className="text-warm-gray-200 text-sm leading-relaxed font-light">
@@ -913,27 +913,29 @@ export function PropertyPageTemplate({
                 </div>
               </div>
 
-              <div className="space-y-6 rounded-2xl border border-white/15 bg-white/5 p-8 text-center backdrop-blur-md lg:col-span-5">
-                <h3 className="font-serif text-2xl font-medium">Private Site Inspection</h3>
+              <div className="space-y-5 rounded-2xl border border-white/15 bg-white/5 p-5 text-center backdrop-blur-md sm:space-y-6 sm:p-8 lg:col-span-5">
+                <h3 className="font-serif text-xl font-medium sm:text-2xl">
+                  Private Site Inspection
+                </h3>
                 <p className="text-warm-gray-300 text-xs leading-relaxed font-light">
                   Experience {property?.name} firsthand. Connect directly with our team to request
                   detailed floor plans and current availability.
                 </p>
-                <div className="space-y-3 pt-2">
+                <div className="space-y-3 pt-1 sm:pt-2">
                   <a
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="bg-gold hover:bg-gold/90 flex w-full items-center justify-center gap-2 rounded-xl px-6 py-4 font-mono text-xs font-semibold tracking-wider text-black uppercase transition-all hover:shadow-lg hover:shadow-[#C9A227]/20"
+                    className="bg-gold hover:bg-gold/90 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3.5 font-mono text-[11px] font-semibold tracking-wider text-black uppercase transition-all hover:shadow-lg hover:shadow-[#C9A227]/20 sm:px-6 sm:py-4 sm:text-xs"
                   >
                     <span>Inquire via WhatsApp</span>
-                    <ArrowUpRight className="h-4 w-4" />
+                    <ArrowUpRight className="h-4 w-4 shrink-0" />
                   </a>
                   <a
                     href="tel:+2349169855031"
-                    className="hover:border-gold flex w-full items-center justify-center gap-2 rounded-xl border border-white/20 bg-transparent px-6 py-4 font-mono text-xs font-semibold tracking-wider text-white uppercase transition-all"
+                    className="hover:border-gold flex w-full items-center justify-center gap-2 rounded-xl border border-white/20 bg-transparent px-4 py-3.5 font-mono text-[11px] font-semibold tracking-wider text-white uppercase transition-all sm:px-6 sm:py-4 sm:text-xs"
                   >
-                    <Phone className="text-gold h-4 w-4" />
+                    <Phone className="text-gold h-4 w-4 shrink-0" />
                     <span>Call Sales Representative</span>
                   </a>
                 </div>
@@ -947,27 +949,27 @@ export function PropertyPageTemplate({
       {/* 7. OTHER PORTFOLIO PROJECTS                               */}
       {/* ========================================================= */}
       {safeOtherProperties.length > 0 && (
-        <Section className="border-warm-gray-200/80 relative z-20 border-t bg-white/40 py-20 backdrop-blur-xs">
+        <Section className="border-warm-gray-200/80 relative z-20 border-t bg-white/40 py-12 backdrop-blur-xs sm:py-16 lg:py-20">
           <Container>
-            <div className="mb-12 flex items-center justify-between">
+            <div className="mb-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 sm:mb-12">
               <div>
-                <span className="text-gold font-mono text-xs tracking-widest uppercase">
+                <span className="text-gold font-mono text-[11px] tracking-widest uppercase sm:text-xs">
                   EXPLORE MORE
                 </span>
-                <h2 className="text-ink mt-1 font-serif text-2xl font-medium sm:text-3xl">
+                <h2 className="text-ink mt-1 font-serif text-xl font-medium sm:text-2xl lg:text-3xl">
                   Other Portfolio Projects
                 </h2>
               </div>
               <Link
                 href="/portfolio"
-                className="text-gold flex items-center gap-1 font-mono text-xs tracking-wider uppercase hover:underline"
+                className="text-gold flex items-center gap-1 font-mono text-[11px] tracking-wider uppercase hover:underline sm:text-xs"
               >
                 <span>View All Projects</span>
                 <ChevronRight className="h-4 w-4" />
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
               {safeOtherProperties.map((p) => (
                 <div key={p.slug} className="flex flex-col">
                   <Link
@@ -980,16 +982,16 @@ export function PropertyPageTemplate({
                           src={p.heroImage}
                           alt={p.name}
                           fill
-                          className="transition-transform duration-700 ease-out group-hover:scale-105"
-                          sizes="(max-width: 768px) 100vw, 33vw"
+                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         />
                       )}
                     </div>
                   </Link>
 
-                  <div className="mt-6 flex flex-1 flex-col justify-between">
+                  <div className="mt-4 flex flex-1 flex-col justify-between sm:mt-6">
                     <div>
-                      <h3 className="text-ink font-serif text-2xl font-medium tracking-tight">
+                      <h3 className="text-ink font-serif text-xl font-medium tracking-tight sm:text-2xl">
                         {p.name}
                       </h3>
                       <p className="text-warm-gray-600 mt-2 line-clamp-2 text-sm font-light">
@@ -997,10 +999,10 @@ export function PropertyPageTemplate({
                       </p>
                     </div>
 
-                    <div className="mt-6">
+                    <div className="mt-5 sm:mt-6">
                       <Link
                         href={`/portfolio/${p.slug}`}
-                        className="border-gold/80 hover:bg-gold text-ink flex w-full items-center justify-center border px-6 py-3 font-mono text-xs font-semibold tracking-widest uppercase transition-all duration-300 hover:text-white"
+                        className="border-gold/80 hover:bg-gold text-ink flex w-full items-center justify-center border px-6 py-3 font-mono text-[11px] font-semibold tracking-widest uppercase transition-all duration-300 hover:text-white sm:text-xs"
                       >
                         <span>Discover More</span>
                       </Link>
@@ -1021,15 +1023,15 @@ export function PropertyPageTemplate({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedImage(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-3 backdrop-blur-md sm:p-4"
           >
             <button
               onClick={() => setSelectedImage(null)}
-              className="hover:bg-gold absolute top-6 right-6 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white transition-all hover:text-black"
+              className="hover:bg-gold absolute top-3 right-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-all hover:text-black sm:top-6 sm:right-6 sm:h-12 sm:w-12"
             >
-              <X className="h-6 w-6" />
+              <X className="h-5 w-5 sm:h-6 sm:w-6" />
             </button>
-            <div className="relative aspect-[16/9] h-full max-h-[90vh] max-w-[90vw] overflow-hidden rounded-2xl">
+            <div className="relative h-[75vh] w-full max-w-[90vw] overflow-hidden rounded-2xl sm:aspect-[16/9] sm:h-full sm:max-h-[90vh] sm:w-auto">
               <Image src={selectedImage} alt="Enlarged view" fill className="object-contain" />
             </div>
           </motion.div>
@@ -1038,6 +1040,8 @@ export function PropertyPageTemplate({
     </main>
   );
 }
+
+// }
 
 // 'use client';
 
@@ -1072,7 +1076,6 @@ export function PropertyPageTemplate({
 //   Camera,
 //   ExternalLink,
 //   ChevronLeft,
-//   Building,
 // } from 'lucide-react';
 // import { Container } from '@/components/ui/Container';
 // import { Section } from '@/components/ui/Section';
@@ -1108,6 +1111,24 @@ export function PropertyPageTemplate({
 //     },
 //   }),
 // };
+
+// // Detects YouTube/Vimeo links (and converts standard watch/short links to embed URLs)
+// // while passing local server video paths directly to the HTML5 <video> player.
+// function normalizeVideoSource(url: string): { isEmbed: boolean; src: string } {
+//   if (url.includes('youtube.com/embed/') || url.includes('vimeo.com')) {
+//     return { isEmbed: true, src: url };
+//   }
+
+//   const youtubeMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+//   if (youtubeMatch) {
+//     return {
+//       isEmbed: true,
+//       src: `https://www.youtube.com/embed/${youtubeMatch[1]}`,
+//     };
+//   }
+
+//   return { isEmbed: false, src: url };
+// }
 
 // export function PropertyPageTemplate({
 //   property,
@@ -1237,11 +1258,10 @@ export function PropertyPageTemplate({
 //   return (
 //     <main className="text-ink selection:bg-gold/20 selection:text-ink relative min-h-screen overflow-hidden bg-white">
 //       {/* ============================================================ */}
-//       {/* 1. HERO BANNER                                            */}
+//       {/* 1. HERO BANNER                                               */}
 //       {/* ============================================================ */}
-
-//       <section className="relative isolate flex h-[90vh] w-full flex-col justify-center overflow-hidden bg-black pb-16 text-white sm:h-[100vh] md:pb-20">
-//         <div className="pointer-events-none absolute inset-0 -z-10  overflow-hidden select-none">
+//       <section className="relative isolate flex h-[60vh] w-full flex-col justify-center overflow-hidden bg-black pb-16 text-white md:pb-20 lg:h-[80vh]">
+//         <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden select-none">
 //           <motion.div
 //             initial={{ scale: 1.15 }}
 //             animate={{ scale: 1 }}
@@ -1254,7 +1274,7 @@ export function PropertyPageTemplate({
 //                 alt={property?.name || 'Property'}
 //                 fill
 //                 priority
-//                 className="object object-center"
+//                 className="object-fit object-center"
 //                 sizes="100vw"
 //               />
 //             )}
@@ -1272,7 +1292,7 @@ export function PropertyPageTemplate({
 //               transition={{ duration: 0.7, delay: 0, ease: [0.16, 1, 0.3, 1] }}
 //               className="mb-4 flex flex-wrap items-center gap-3"
 //             >
-//               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C9A227]/40 bg-[#C9A227]/10 px-3.5 py-1 font-mono text-xs font-semibold tracking-widest text-white uppercase shadow-sm backdrop-blur-md">
+//               <span className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[#C9A227]/40 bg-[#C9A227]/10 px-3.5 py-1 font-mono text-xs font-semibold tracking-widest text-white uppercase shadow-sm backdrop-blur-md">
 //                 <MapPin className="h-3.5 w-3.5 text-white" />
 //                 {property?.location}
 //               </span>
@@ -1307,20 +1327,6 @@ export function PropertyPageTemplate({
 //             >
 //               {property?.overviewTitle}
 //             </motion.p>
-
-//             {/* <div className="mt-8 md:absolute md:right-8 md:bottom-8 md:mt-0">
-//             <motion.div
-//               initial={{ opacity: 0, y: 28 }}
-//               animate={{ opacity: 1, y: 0 }}
-//               transition={{ duration: 0.7, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
-//             >
-//               <span className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-black px-3.5 py-1 font-mono text-xs font-medium tracking-widest text-white uppercase backdrop-blur-md">
-//                 <Building2 className="h-3.5 w-3.5 text-white" />
-//                 {property?.stats?.totalFloors}
-//               </span>
-
-//             </motion.div>
-//           </div> */}
 
 //             <motion.div
 //               initial={{ opacity: 0, y: 28 }}
@@ -1458,6 +1464,7 @@ export function PropertyPageTemplate({
 //               </ul>
 //             </motion.div>
 //           )}
+
 //           {/* BOTTOM BLOCK: AMENITIES (FULL WIDTH - 1 ROW, 5 COLUMNS ON LARGE SCREENS) */}
 //           <motion.div
 //             initial="hidden"
@@ -1804,38 +1811,57 @@ export function PropertyPageTemplate({
 //       </Section>
 
 //       {/* ========================================================= */}
-//       {/* 4. CINEMATIC VIDEO SECTION                                */}
+//       {/* 4. CINEMATIC VIDEO SECTION (FULL WIDTH)                   */}
 //       {/* ========================================================= */}
-//       {property?.videoUrl && (
-//         <Section className="relative z-20 bg-white py-16 lg:py-20">
-//           <Container>
-//             <motion.div
-//               initial={{ opacity: 0, y: 28 }}
-//               whileInView={{ opacity: 1, y: 0 }}
-//               viewport={{ once: true, amount: 0.2 }}
-//               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-//               className="mx-auto max-w-5xl"
-//             >
-//               <span className="text-gold font-mono text-xs tracking-widest uppercase">
-//                 CINEMATIC TOUR
-//               </span>
-//               <h2 className="text-ink mt-1 mb-6 font-serif text-2xl font-medium sm:text-3xl">
-//                 {property.videoTitle || `Experience ${property.name}`}
-//               </h2>
-//               <div className="aspect-video w-full overflow-hidden rounded-3xl border border-[#C9A227]/30 bg-black shadow-2xl">
-//                 <iframe
-//                   src={property.videoUrl}
-//                   title={property.videoTitle || `${property.name} video`}
-//                   className="h-full w-full border-0"
-//                   loading="lazy"
-//                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-//                   allowFullScreen
-//                 />
-//               </div>
-//             </motion.div>
-//           </Container>
-//         </Section>
-//       )}
+//       {property?.videoUrl &&
+//         (() => {
+//           const { isEmbed, src } = normalizeVideoSource(property.videoUrl);
+
+//           return (
+//             <Section className="relative z-20 bg-white py-16 lg:py-20">
+//               <Container>
+//                 <motion.div
+//                   initial={{ opacity: 0, y: 28 }}
+//                   whileInView={{ opacity: 1, y: 0 }}
+//                   viewport={{ once: true, amount: 0.2 }}
+//                   transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+//                   className="w-full"
+//                 >
+//                   <span className="text-gold font-mono text-xs tracking-widest uppercase">
+//                     CINEMATIC TOUR
+//                   </span>
+//                   <h2 className="text-ink mt-1 mb-6 font-serif text-2xl font-medium sm:text-3xl">
+//                     {property.videoTitle || `Experience ${property.name}`}
+//                   </h2>
+
+//                   <div className="aspect-[21/9] w-full overflow-hidden rounded-3xl border border-[#C9A227]/30 bg-black shadow-2xl">
+//                     {isEmbed ? (
+//                       <iframe
+//                         src={src}
+//                         title={property.videoTitle || `${property.name} video`}
+//                         className="h-full w-full border-0"
+//                         loading="lazy"
+//                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+//                         allowFullScreen
+//                       />
+//                     ) : (
+//                       <video
+//                         controls
+//                         playsInline
+//                         preload="none"
+//                         poster={property.videoPoster || exteriorImages[0] || property.heroImage}
+//                         className="h-full w-full object-cover"
+//                       >
+//                         <source src={src} type="video/mp4" />
+//                         Your browser does not support the video tag.
+//                       </video>
+//                     )}
+//                   </div>
+//                 </motion.div>
+//               </Container>
+//             </Section>
+//           );
+//         })()}
 
 //       {/* ========================================================= */}
 //       {/* 5. LOCATION & MAP SECTION                                 */}
@@ -2057,3 +2083,5 @@ export function PropertyPageTemplate({
 //     </main>
 //   );
 // }
+
+// // }
