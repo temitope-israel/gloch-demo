@@ -4,7 +4,7 @@ import { galileeAssets } from './galilee-assets'
 
 export const galilee: Property = {
   slug: 'the-galilee',
-  name: 'The Galilee New',
+  name: 'The Galilee',
   location: 'Banana Island, Ikoyi, Lagos',
   stats: {
     status: 'Eleventh floor slab works ongoing.',
