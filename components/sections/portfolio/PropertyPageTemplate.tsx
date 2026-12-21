@@ -569,7 +569,7 @@ export function PropertyPageTemplate({
                       <div
                         key={idx}
                         onClick={() => setSelectedImage(src)}
-                        className="group relative aspect-3/2 w-full min-w-full shrink-0 cursor-pointer snap-center overflow-hidden shadow-sm"
+                        className="group relative h-[100vh] w-full min-w-full shrink-0 cursor-pointer snap-center overflow-hidden shadow-sm"
                       >
                         <Image
                           src={src}
