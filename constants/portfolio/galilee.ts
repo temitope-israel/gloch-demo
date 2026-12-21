@@ -4,7 +4,7 @@ import { galileeAssets } from './galilee-assets'
 
 export const galilee: Property = {
   slug: 'the-galilee',
-  name: 'The Galilee',
+  name: 'The Galilee New',
   location: 'Banana Island, Ikoyi, Lagos',
   stats: {
     status: 'Eleventh floor slab works ongoing.',
@@ -55,7 +55,7 @@ export const galilee: Property = {
   ],
   // Placeholder \u2014 real exterior/interior photography pending from Gloch,
   // same as the Our Team photos. Reusing an existing property image for now.
-  heroImage: '/portfolio/the-galilee/exterior/01.webp',
+  heroImage: '/portfolio/the-galilee/exterior/01.jpg',
 
   // constants/portfolio/galilee.ts
 videoUrl: 'https://www.youtube.com/embed/uWnijCItQlQ?feature=oembed?playlist=uWnijCItQlQ&mute=0&autoplay=0&loop=no&controls=0&start=0&end=',

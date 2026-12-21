@@ -51,5 +51,5 @@ export const sirius: Property = {
   videoTitle: 'The Sirius: Site Tour',
   ...siriusAssets,
 
-  descriptionImage: '/portfolio/the-sirius/interior/the-Sirius-02.webp'
+  descriptionImage: '/portfolio/the-sirius/interior/the-sirius-02.webp'
 }

@@ -19,7 +19,7 @@ export const quadrantMallAssets: PropertyAssets = {
       '/portfolio/quadrant-mall/site-update/QM06.webp',
       '/portfolio/quadrant-mall/site-update/QM07.webp',
       '/portfolio/quadrant-mall/site-update/QM08.webp',
-      '/portfolio/quadrant-mall/site-update/QM009.webp',
+      '/portfolio/quadrant-mall/site-update/QM09.webp',
       '/portfolio/quadrant-mall/site-update/QM010.webp',
       '/portfolio/quadrant-mall/site-update/QM011.webp',
       '/portfolio/quadrant-mall/site-update/QM012.webp',

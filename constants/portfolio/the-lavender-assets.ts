@@ -8,9 +8,9 @@ export const lavenderAssets: PropertyAssets = {
   ],
   gallery: {
     exterior: [
-      '/portfolio/the-lavender/exterior/Lavender-residence1.webp',
-      '/portfolio/the-lavender/exterior/Lavender-residence2.webp',
-      '/portfolio/the-lavender/exterior/Lavender-residence3.webp',
+      '/portfolio/the-lavender/exterior/lavender-residence1.webp',
+      '/portfolio/the-lavender/exterior/lavender-residence2.webp',
+      '/portfolio/the-lavender/exterior/lavender-residence3.webp',
     ],
     interior: [
       '/portfolio/the-lavender/interior/lavender-inner.webp'
