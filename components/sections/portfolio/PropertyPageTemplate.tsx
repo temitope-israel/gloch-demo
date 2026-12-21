@@ -215,7 +215,28 @@ export function PropertyPageTemplate({
       {/* ============================================================ */}
       {/* 1. HERO BANNER                                               */}
       {/* ============================================================ */}
-      <section className="relative isolate flex aspect-[3/4] w-full flex-col justify-center overflow-hidden bg-black py-12 text-white sm:py-0 sm:pb-16 md:aspect-3/2 md:pb-20">
+      {/* <section className="relative isolate flex aspect-[3/4] w-full flex-col justify-center overflow-hidden bg-black py-12 text-white sm:py-0 sm:pb-16 md:aspect-1/2 md:pb-20"> */}
+      {/* <section className="relative isolate flex h-[85vh] w-full flex-col justify-center overflow-hidden bg-black pb-16 text-white md:pb-20 md:h-[100vh]">
+        <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden select-none">
+          <motion.div
+            initial={{ scale: 1.15 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
+            className="relative h-full max-w-full"
+          >
+            {property?.heroImage && (
+              <Image
+                src={property.heroImage}
+                alt={property?.name || 'Property'}
+                fill
+                priority
+                className="object-cove object-center"
+                sizes="100vw"
+              />
+            )}
+          </motion.div> */}
+
+      <section className="relative isolate flex  h-[65vh] aspect-auto w-full flex-col justify-center overflow-hidden bg-black text-white md:aspect-auto md:h-[100vh] md:pb-20">
         <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden select-none">
           <motion.div
             initial={{ scale: 1.15 }}
@@ -229,7 +250,7 @@ export function PropertyPageTemplate({
                 alt={property?.name || 'Property'}
                 fill
                 priority
-                className="object-cove object-center"
+                className="object- object-center"
                 sizes="100vw"
               />
             )}
