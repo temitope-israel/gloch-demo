@@ -61,7 +61,7 @@ export function ServiceRow({ service, reversed = false, index }: ServiceRowProps
             src={service.image}
             alt={service.title}
             fill
-            className="object-cover transition-transform duration-[1800ms] ease-out group-hover:scale-105"
+            className="object transition-transform duration-[1800ms] ease-out group-hover:scale-105"
             sizes="(min-width: 1024px) 55vw, 100vw"
           />
 
