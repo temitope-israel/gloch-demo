@@ -260,7 +260,7 @@ export function PropertyPageTemplate({
       {/* ============================================================ */}
       {/* 1. HERO BANNER                                               */}
       {/* ============================================================ */}
-      <section className="relative isolate flex aspect-auto h-[65vh] w-full flex-col justify-center overflow-hidden bg-black text-white md:aspect-auto md:h-[100vh] md:pb-20">
+      <section className="relative isolate flex aspect-4/5 w-full flex-col justify-center overflow-hidden bg-black text-white md:h-screen md:pb-20">
         <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden select-none">
           <motion.div
             initial={{ scale: 1.15 }}
@@ -269,14 +269,27 @@ export function PropertyPageTemplate({
             className="relative h-full w-full max-w-full"
           >
             {property?.heroImage && (
-              <Image
-                src={property.heroImage}
-                alt={property?.name || 'Property'}
-                fill
-                priority
-                className="object-cover object-center"
-                sizes="100vw"
-              />
+              <>
+                {/* Mobile: fills frame with object-cover */}
+                <Image
+                  src={property.heroImage}
+                  alt={property?.name || 'Property'}
+                  fill
+                  priority
+                  className="object-cover object-center md:hidden"
+                  sizes="100vw"
+                />
+
+                {/* Desktop: no object-cover (default object-fill or object-contain) */}
+                <Image
+                  src={property.heroImage}
+                  alt={property?.name || 'Property'}
+                  fill
+                  priority
+                  className="hidden object-center md:block"
+                  sizes="100vw"
+                />
+              </>
             )}
           </motion.div>
 
@@ -618,7 +631,7 @@ export function PropertyPageTemplate({
                           src={src}
                           alt={`${property.name} Exterior ${idx + 1}`}
                           fill
-                          className="object-cover transition-transform duration-700 group-hover:scale-105"
+                          className="transition-transform duration-700 group-hover:scale-100"
                           sizes="100vw"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
@@ -732,7 +745,7 @@ export function PropertyPageTemplate({
                           src={src}
                           alt={`${property.name} Interior ${idx + 1}`}
                           fill
-                          className="object-cover transition-transform duration-700 group-hover:scale-105"
+                          className="transition-transform duration-700 group-hover:scale-105"
                           sizes="100vw"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
