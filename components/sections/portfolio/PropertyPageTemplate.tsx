@@ -260,7 +260,7 @@ export function PropertyPageTemplate({
       {/* ============================================================ */}
       {/* 1. HERO BANNER                                               */}
       {/* ============================================================ */}
-      <section className="relative isolate flex aspect-4/5 w-full flex-col justify-center overflow-hidden bg-black text-white md:h-[65vh] md:pb-20 lg:h-screen">
+      <section className="relative isolate flex aspect-4/5 w-full flex-col justify-center overflow-hidden bg-black text-white md:h-[52vh] md:pt-20 md:pb-20 lg:h-screen">
         <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden select-none">
           <motion.div
             initial={{ scale: 1.15 }}
@@ -280,7 +280,7 @@ export function PropertyPageTemplate({
                   sizes="100vw"
                 />
 
-                {/* Desktop: no object-cover (default object-fill or object-contain) */}
+                {/* Desktop: no object-cover */}
                 <Image
                   src={property.heroImage}
                   alt={property?.name || 'Property'}
@@ -548,7 +548,7 @@ export function PropertyPageTemplate({
       {/* ========================================================= */}
       {/* 3. VISUAL EXHIBIT (EXTERIOR & INTERIOR GALLERIES)          */}
       {/* ========================================================= */}
-      <Section className="border-warm-gray-200/80 border-t bg-white/40 py-12 sm:py-16 lg:py-24">
+      <Section className="border-warm-gray-200/80 border-t bg-white/40 pt-12 pb-0 sm:pt-16 sm:pb-0 lg:pt-24 lg:pb-0">
         <Container>
           <div className="space-y-12 sm:space-y-16">
             {/* ---------------- EXTERIOR GALLERY ---------------- */}
@@ -621,13 +621,20 @@ export function PropertyPageTemplate({
                             label: 'Exterior',
                           })
                         }
-                        className="group relative aspect-[4/3] w-full min-w-full shrink-0 cursor-pointer snap-center snap-always overflow-hidden rounded-xl bg-black shadow-sm sm:aspect-[16/10] lg:aspect-auto lg:h-[75vh]"
+                        className="group relative aspect-[4/3] w-full min-w-full shrink-0 cursor-pointer snap-center snap-always overflow-hidden rounded-xl bg-black shadow-sm sm:aspect-[16/10] lg:aspect-auto lg:h-[95vh]"
                       >
                         <Image
                           src={src}
                           alt={`${property.name} Exterior ${idx + 1}`}
                           fill
-                          className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                          className="object-cover object-center transition-transform duration-700 group-hover:scale-105 md:hidden"
+                          sizes="(max-width: 640px) 100vw, (max-width: 1280px) 95vw, 100vw"
+                        />
+                        <Image
+                          src={src}
+                          alt={`${property.name} Exterior ${idx + 1}`}
+                          fill
+                          className="hidden object-center transition-transform duration-700 group-hover:scale-105 md:block"
                           sizes="(max-width: 640px) 100vw, (max-width: 1280px) 95vw, 100vw"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
@@ -659,6 +666,7 @@ export function PropertyPageTemplate({
                 )}
               </div>
             )}
+
             {/* ---------------- INTERIOR GALLERY ---------------- */}
             {interiorImages.length > 0 && (
               <div className="w-full space-y-4 sm:space-y-6">
@@ -729,13 +737,20 @@ export function PropertyPageTemplate({
                             label: 'Interior',
                           })
                         }
-                        className="group relative aspect-[4/3] w-full min-w-full shrink-0 cursor-pointer snap-center snap-always overflow-hidden rounded-xl bg-black shadow-sm sm:aspect-[3/2] lg:aspect-auto lg:h-[75vh]"
+                        className="group relative aspect-[4/3] w-full min-w-full shrink-0 cursor-pointer snap-center snap-always overflow-hidden rounded-xl bg-black shadow-sm sm:aspect-[3/2] lg:aspect-auto lg:h-[95vh]"
                       >
                         <Image
                           src={src}
                           alt={`${property.name} Interior ${idx + 1}`}
                           fill
-                          className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                          className="object-center transition-transform duration-700 group-hover:scale-105 md:hidden"
+                          sizes="(max-width: 640px) 100vw, (max-width: 1280px) 95vw, 100vw"
+                        />
+                        <Image
+                          src={src}
+                          alt={`${property.name} Interior ${idx + 1}`}
+                          fill
+                          className="hidden object-center transition-transform duration-700 group-hover:scale-105 md:block"
                           sizes="(max-width: 640px) 100vw, (max-width: 1280px) 95vw, 100vw"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
@@ -767,95 +782,95 @@ export function PropertyPageTemplate({
                 )}
               </div>
             )}
-
-            {/* ========================================================= */}
-            {/* 3B. SITE UPDATES (LIGHT BENTO LAYOUT)                     */}
-            {/* ========================================================= */}
-            {siteUpdateImages.length > 0 && (
-              <Section className="bg-surface border-warm-gray-200/80 relative z-20 border-t py-12 sm:py-16 lg:py-22">
-                <Container>
-                  <div className="space-y-6 sm:space-y-8">
-                    {/* Header */}
-                    <div className="flex flex-wrap items-end justify-between gap-3 sm:gap-4">
-                      <div>
-                        <span className="text-gold font-mono text-[11px] tracking-widest uppercase sm:text-xs">
-                          CONSTRUCTION PROGRESS
-                        </span>
-                        <h3 className="text-ink mt-1 font-serif text-2xl font-medium sm:text-3xl">
-                          Site Updates
-                        </h3>
-                      </div>
-                      <span className="text-warm-gray-500 font-mono text-[11px] tracking-wider uppercase sm:text-xs">
-                        {siteUpdateImages.length} Progress Photos
-                      </span>
-                    </div>
-
-                    {/* Bento Grid: 1 Large Featured Photo + Supporting Thumbnails */}
-                    <div className="grid grid-cols-2 gap-2.5 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
-                      {visibleSiteUpdates.map((src, idx) => {
-                        const isFeatured = idx === 0;
-
-                        return (
-                          <motion.div
-                            key={src}
-                            initial={{ opacity: 0, y: 16 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, amount: 0.15 }}
-                            transition={{ duration: 0.5, delay: (idx % 4) * 0.05 }}
-                            onClick={() =>
-                              setLightboxState({
-                                images: siteUpdateImages,
-                                index: idx,
-                                loop: true,
-                                label: 'Site Update',
-                              })
-                            }
-                            className={`group border-warm-gray-200 bg-warm-gray-100 relative cursor-pointer overflow-hidden rounded-xl border shadow-xs sm:rounded-2xl ${
-                              isFeatured
-                                ? 'col-span-2 row-span-2 aspect-[4/3] lg:aspect-auto lg:min-h-[360px]'
-                                : 'aspect-[4/3]'
-                            }`}
-                          >
-                            <Image
-                              src={src}
-                              alt={`${property.name} Site Update ${idx + 1}`}
-                              fill
-                              className="object-cover transition-transform duration-700 group-hover:scale-105"
-                              sizes={
-                                isFeatured
-                                  ? '(max-width: 1024px) 100vw, 50vw'
-                                  : '(max-width: 640px) 50vw, 25vw'
-                              }
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                            <div className="absolute right-2.5 bottom-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white opacity-100 backdrop-blur-md transition-opacity duration-300 sm:right-3 sm:bottom-3 sm:h-9 sm:w-9 sm:opacity-0 sm:group-hover:opacity-100">
-                              <Maximize2 className="h-4 w-4" />
-                            </div>
-                          </motion.div>
-                        );
-                      })}
-                    </div>
-
-                    {/* Expand / Collapse Button */}
-                    {siteUpdateImages.length > 5 && (
-                      <div className="flex justify-center pt-2">
-                        <button
-                          onClick={() => setShowAllSiteUpdates((prev) => !prev)}
-                          className="border-warm-gray-300 hover:border-gold hover:bg-gold/10 text-ink inline-flex w-full items-center justify-center gap-2 rounded-xl border bg-white px-6 py-3 font-mono text-[11px] font-semibold tracking-wider uppercase transition-all duration-300 sm:w-auto sm:px-7 sm:text-xs"
-                        >
-                          {showAllSiteUpdates
-                            ? 'Show Fewer Photos'
-                            : `View All ${siteUpdateImages.length} Site Updates`}
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                </Container>
-              </Section>
-            )}
           </div>
         </Container>
       </Section>
+
+      {/* ========================================================= */}
+      {/* 3B. SITE UPDATES (LIGHT BENTO LAYOUT)                     */}
+      {/* ========================================================= */}
+      {siteUpdateImages.length > 0 && (
+        <section className="bg-surface border-warm-gray-200/80 relative z-20 border-t py-10 sm:py-12 lg:py-14">
+          <Container>
+            <div className="space-y-6 sm:space-y-8">
+              {/* Header */}
+              <div className="flex flex-wrap items-end justify-between gap-3 sm:gap-4">
+                <div>
+                  <span className="text-gold font-mono text-[11px] tracking-widest uppercase sm:text-xs">
+                    CONSTRUCTION PROGRESS
+                  </span>
+                  <h3 className="text-ink mt-1 font-serif text-2xl font-medium sm:text-3xl">
+                    Site Updates
+                  </h3>
+                </div>
+                <span className="text-warm-gray-500 font-mono text-[11px] tracking-wider uppercase sm:text-xs">
+                  {siteUpdateImages.length} Progress Photos
+                </span>
+              </div>
+
+              {/* Bento Grid: 1 Large Featured Photo + Supporting Thumbnails */}
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+                {visibleSiteUpdates.map((src, idx) => {
+                  const isFeatured = idx === 0;
+
+                  return (
+                    <motion.div
+                      key={src}
+                      initial={{ opacity: 0, y: 16 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.15 }}
+                      transition={{ duration: 0.5, delay: (idx % 4) * 0.05 }}
+                      onClick={() =>
+                        setLightboxState({
+                          images: siteUpdateImages,
+                          index: idx,
+                          loop: true,
+                          label: 'Site Update',
+                        })
+                      }
+                      className={`group border-warm-gray-200 bg-warm-gray-100 relative cursor-pointer overflow-hidden rounded-xl border shadow-xs sm:rounded-2xl ${
+                        isFeatured
+                          ? 'col-span-2 row-span-2 aspect-[4/3] lg:aspect-auto lg:min-h-[360px]'
+                          : 'aspect-[4/3]'
+                      }`}
+                    >
+                      <Image
+                        src={src}
+                        alt={`${property.name} Site Update ${idx + 1}`}
+                        fill
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                        sizes={
+                          isFeatured
+                            ? '(max-width: 1024px) 100vw, 50vw'
+                            : '(max-width: 640px) 50vw, 25vw'
+                        }
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                      <div className="absolute right-2.5 bottom-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white opacity-100 backdrop-blur-md transition-opacity duration-300 sm:right-3 sm:bottom-3 sm:h-9 sm:w-9 sm:opacity-0 sm:group-hover:opacity-100">
+                        <Maximize2 className="h-4 w-4" />
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
+
+              {/* Expand / Collapse Button */}
+              {siteUpdateImages.length > 5 && (
+                <div className="flex justify-center pt-2">
+                  <button
+                    onClick={() => setShowAllSiteUpdates((prev) => !prev)}
+                    className="border-warm-gray-300 hover:border-gold hover:bg-gold/10 text-ink inline-flex w-full items-center justify-center gap-2 rounded-xl border bg-white px-6 py-3 font-mono text-[11px] font-semibold tracking-wider uppercase transition-all duration-300 sm:w-auto sm:px-7 sm:text-xs"
+                  >
+                    {showAllSiteUpdates
+                      ? 'Show Fewer Photos'
+                      : `View All ${siteUpdateImages.length} Site Updates`}
+                  </button>
+                </div>
+              )}
+            </div>
+          </Container>
+        </section>
+      )}
 
       {/* ========================================================= */}
       {/* 4. CINEMATIC VIDEO SECTION (FULL WIDTH)                   */}
@@ -865,7 +880,7 @@ export function PropertyPageTemplate({
           const { isEmbed, src } = normalizeVideoSource(property.videoUrl);
 
           return (
-            <Section className="relative z-20 bg-white py-10 sm:py-14 lg:py-18">
+            <Section className="relative z-20 bg-white py-10 sm:py-12 lg:py-14">
               <Container>
                 <motion.div
                   initial={{ opacity: 0, y: 28 }}
