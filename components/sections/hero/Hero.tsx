@@ -33,7 +33,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative flex h-screen w-full flex-col justify-end overflow-hidden bg-[#0A0A0A] pb-20"
+      className="relative flex h-screen md:h-[70vh] w-full flex-col justify-end overflow-hidden bg-[#0A0A0A] pb-20"
     >
       {/* 1. PERSISTENT VIDEO STACK */}
       <div className="absolute inset-0 z-0 h-full w-full">
