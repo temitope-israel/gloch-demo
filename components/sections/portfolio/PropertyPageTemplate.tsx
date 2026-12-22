@@ -260,7 +260,7 @@ export function PropertyPageTemplate({
       {/* ============================================================ */}
       {/* 1. HERO BANNER                                               */}
       {/* ============================================================ */}
-      <section className="relative isolate flex aspect-4/5 w-full flex-col justify-center overflow-hidden bg-black text-white md:h-screen md:pb-20">
+      <section className="relative isolate flex aspect-4/5 w-full flex-col justify-center overflow-hidden bg-black text-white md:h-[65vh] md:pb-20 lg:h-screen">
         <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden select-none">
           <motion.div
             initial={{ scale: 1.15 }}
@@ -570,39 +570,35 @@ export function PropertyPageTemplate({
                   )}
                 </div>
 
-                {/* Gallery Wrapper with Side Arrows */}
                 <div className="group/gallery relative w-full">
-                  {/* Left Scroll Button */}
                   <button
                     type="button"
                     disabled={isExteriorStart}
                     onClick={() => scrollContainer(exteriorScrollRef, 'left')}
-                    className={`absolute top-1/2 left-2 z-30 flex h-16 w-10 -translate-y-1/2 items-center justify-center rounded-2xl border backdrop-blur-md transition-all duration-300 sm:left-4 sm:h-24 sm:w-12 ${
+                    className={`absolute top-1/2 left-1.5 z-30 flex h-12 w-9 -translate-y-1/2 items-center justify-center rounded-xl border backdrop-blur-md transition-all duration-300 sm:left-4 sm:h-24 sm:w-12 sm:rounded-2xl ${
                       isExteriorStart
                         ? 'border-white/10 bg-black/20 text-white/30 opacity-60'
                         : 'hover:bg-gold hover:border-gold border-white/20 bg-black/45 text-white opacity-100 hover:text-black'
                     }`}
                     aria-label="Scroll left exterior images"
                   >
-                    <ChevronLeft className="h-6 w-6 sm:h-8 sm:w-8" />
+                    <ChevronLeft className="h-5 w-5 sm:h-8 sm:w-8" />
                   </button>
 
-                  {/* Right Scroll Button */}
                   <button
                     type="button"
                     disabled={isExteriorEnd}
                     onClick={() => scrollContainer(exteriorScrollRef, 'right')}
-                    className={`absolute top-1/2 right-2 z-30 flex h-16 w-10 -translate-y-1/2 items-center justify-center rounded-2xl border backdrop-blur-md transition-all duration-300 sm:right-4 sm:h-24 sm:w-12 ${
+                    className={`absolute top-1/2 right-1.5 z-30 flex h-12 w-9 -translate-y-1/2 items-center justify-center rounded-xl border backdrop-blur-md transition-all duration-300 sm:right-4 sm:h-24 sm:w-12 sm:rounded-2xl ${
                       isExteriorEnd
                         ? 'border-white/10 bg-black/20 text-white/30 opacity-60'
                         : 'hover:bg-gold hover:border-gold border-white/20 bg-black/45 text-white opacity-100 hover:text-black'
                     }`}
                     aria-label="Scroll right exterior images"
                   >
-                    <ChevronRight className="h-6 w-6 sm:h-8 sm:w-8" />
+                    <ChevronRight className="h-5 w-5 sm:h-8 sm:w-8" />
                   </button>
 
-                  {/* Scrollable Container (supports touch/tablet swipe) */}
                   <div
                     ref={exteriorScrollRef}
                     onScroll={() =>
@@ -625,14 +621,14 @@ export function PropertyPageTemplate({
                             label: 'Exterior',
                           })
                         }
-                        className="group relative h-[100vh] w-full min-w-full shrink-0 cursor-pointer snap-center overflow-hidden shadow-sm"
+                        className="group relative aspect-[4/3] w-full min-w-full shrink-0 cursor-pointer snap-center snap-always overflow-hidden rounded-xl bg-black shadow-sm sm:aspect-[16/10] lg:aspect-auto lg:h-[75vh]"
                       >
                         <Image
                           src={src}
                           alt={`${property.name} Exterior ${idx + 1}`}
                           fill
-                          className="transition-transform duration-700 group-hover:scale-100"
-                          sizes="100vw"
+                          className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                          sizes="(max-width: 640px) 100vw, (max-width: 1280px) 95vw, 100vw"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                         <div className="absolute right-3 bottom-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white opacity-100 backdrop-blur-md transition-opacity duration-300 sm:right-6 sm:bottom-6 sm:h-11 sm:w-11 sm:opacity-0 sm:group-hover:opacity-100">
@@ -643,7 +639,6 @@ export function PropertyPageTemplate({
                   </div>
                 </div>
 
-                {/* Mobile Pagination Dots */}
                 {exteriorImages.length > 1 && (
                   <div className="flex items-center justify-center gap-2 pt-1 sm:hidden">
                     {exteriorImages.map((_, idx) => (
@@ -664,7 +659,6 @@ export function PropertyPageTemplate({
                 )}
               </div>
             )}
-
             {/* ---------------- INTERIOR GALLERY ---------------- */}
             {interiorImages.length > 0 && (
               <div className="w-full space-y-4 sm:space-y-6">
@@ -684,39 +678,35 @@ export function PropertyPageTemplate({
                   )}
                 </div>
 
-                {/* Gallery Wrapper with Side Arrows */}
                 <div className="group/gallery relative w-full">
-                  {/* Left Scroll Button */}
                   <button
                     type="button"
                     disabled={isInteriorStart}
                     onClick={() => scrollContainer(interiorScrollRef, 'left')}
-                    className={`absolute top-1/2 left-2 z-30 flex h-16 w-10 -translate-y-1/2 items-center justify-center rounded-2xl border backdrop-blur-md transition-all duration-300 sm:left-4 sm:h-24 sm:w-12 ${
+                    className={`absolute top-1/2 left-1.5 z-30 flex h-12 w-9 -translate-y-1/2 items-center justify-center rounded-xl border backdrop-blur-md transition-all duration-300 sm:left-4 sm:h-24 sm:w-12 sm:rounded-2xl ${
                       isInteriorStart
                         ? 'border-white/10 bg-black/20 text-white/30 opacity-60'
                         : 'hover:bg-gold hover:border-gold border-white/20 bg-black/45 text-white opacity-100 hover:text-black'
                     }`}
                     aria-label="Scroll left interior images"
                   >
-                    <ChevronLeft className="h-6 w-6 sm:h-8 sm:w-8" />
+                    <ChevronLeft className="h-5 w-5 sm:h-8 sm:w-8" />
                   </button>
 
-                  {/* Right Scroll Button */}
                   <button
                     type="button"
                     disabled={isInteriorEnd}
                     onClick={() => scrollContainer(interiorScrollRef, 'right')}
-                    className={`absolute top-1/2 right-2 z-30 flex h-16 w-10 -translate-y-1/2 items-center justify-center rounded-2xl border backdrop-blur-md transition-all duration-300 sm:right-4 sm:h-24 sm:w-12 ${
+                    className={`absolute top-1/2 right-1.5 z-30 flex h-12 w-9 -translate-y-1/2 items-center justify-center rounded-xl border backdrop-blur-md transition-all duration-300 sm:right-4 sm:h-24 sm:w-12 sm:rounded-2xl ${
                       isInteriorEnd
                         ? 'border-white/10 bg-black/20 text-white/30 opacity-60'
                         : 'hover:bg-gold hover:border-gold border-white/20 bg-black/45 text-white opacity-100 hover:text-black'
                     }`}
                     aria-label="Scroll right interior images"
                   >
-                    <ChevronRight className="h-6 w-6 sm:h-8 sm:w-8" />
+                    <ChevronRight className="h-5 w-5 sm:h-8 sm:w-8" />
                   </button>
 
-                  {/* Scrollable Container (supports touch/tablet swipe) */}
                   <div
                     ref={interiorScrollRef}
                     onScroll={() =>
@@ -739,14 +729,14 @@ export function PropertyPageTemplate({
                             label: 'Interior',
                           })
                         }
-                        className="group relative aspect-3/2 w-full min-w-full shrink-0 cursor-pointer snap-center overflow-hidden shadow-sm"
+                        className="group relative aspect-[4/3] w-full min-w-full shrink-0 cursor-pointer snap-center snap-always overflow-hidden rounded-xl bg-black shadow-sm sm:aspect-[3/2] lg:aspect-auto lg:h-[75vh]"
                       >
                         <Image
                           src={src}
                           alt={`${property.name} Interior ${idx + 1}`}
                           fill
-                          className="transition-transform duration-700 group-hover:scale-105"
-                          sizes="100vw"
+                          className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                          sizes="(max-width: 640px) 100vw, (max-width: 1280px) 95vw, 100vw"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                         <div className="absolute right-3 bottom-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white opacity-100 backdrop-blur-md transition-opacity duration-300 sm:right-6 sm:bottom-6 sm:h-11 sm:w-11 sm:opacity-0 sm:group-hover:opacity-100">
@@ -757,7 +747,6 @@ export function PropertyPageTemplate({
                   </div>
                 </div>
 
-                {/* Mobile Pagination Dots */}
                 {interiorImages.length > 1 && (
                   <div className="flex items-center justify-center gap-2 pt-1 sm:hidden">
                     {interiorImages.map((_, idx) => (
@@ -876,7 +865,7 @@ export function PropertyPageTemplate({
           const { isEmbed, src } = normalizeVideoSource(property.videoUrl);
 
           return (
-            <Section className="relative z-20 bg-white py-12 sm:py-16 lg:py-20">
+            <Section className="relative z-20 bg-white py-10 sm:py-14 lg:py-18">
               <Container>
                 <motion.div
                   initial={{ opacity: 0, y: 28 }}
