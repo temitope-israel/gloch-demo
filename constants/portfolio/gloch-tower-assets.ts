@@ -10,9 +10,9 @@ export const glochTowerAssets: PropertyAssets = {
   gallery: {
     exterior: [
       // '/portfolio/gloch-tower/exterior/gloch03.webp',
-      '/portfolio/gloch-tower/exterior/gloch-main.jpg',
-      '/portfolio/gloch-tower/exterior/gloch01.jpg',
-      '/portfolio/gloch-tower/exterior/gloch02.jpg',
+      '/portfolio/gloch-tower/exterior/gloch-main.webp',
+      '/portfolio/gloch-tower/exterior/gloch01.webp',
+      '/portfolio/gloch-tower/exterior/gloch02.webp',
     ],
     interior: [
       '/portfolio/gloch-tower/interior/gloch21.webp',

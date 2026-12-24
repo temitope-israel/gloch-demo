@@ -9,9 +9,9 @@ export const galileeAssets: PropertyAssets = {
   ],
   gallery: {
     exterior: [
-      '/portfolio/the-galilee/exterior/01.jpg',
-      '/portfolio/the-galilee/exterior/02.jpg',
-      '/portfolio/the-galilee/exterior/03.jpg',
+      '/portfolio/the-galilee/exterior/01.webp',
+      '/portfolio/the-galilee/exterior/02.webp',
+      '/portfolio/the-galilee/exterior/03.webp',
       // '/portfolio/the-galilee/exterior/02.webp',
     ],
     interior: [
