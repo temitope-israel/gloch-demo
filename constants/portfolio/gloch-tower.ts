@@ -52,7 +52,7 @@ export const glochTower: Property = {
     { key: 'cctv', label: 'CCTV Surveillance' },
     { key: 'facility', label: 'Facility Management Services' },
   ],
-  heroImage: '/properties/gloch-property-main.jpg',
+  heroImage: '/properties/gloch-property-main.webp',
     address: '9 AJ Marinho Drive, Victoria Island, Lagos',
   ...glochTowerAssets,
   descriptionImage: '/portfolio/gloch-tower/interior/gloch23.webp'
